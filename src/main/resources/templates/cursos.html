@@ -5,14 +5,14 @@
     <section class="page-hero">
         <div class="container">
             <p class="eyebrow">Catálogo</p>
-            <h1>Cursos para avanzar paso a paso</h1>
+            <h1 id="catalogo-titulo">Cursos para avanzar paso a paso</h1>
             <p class="lead">Explora el catálogo y filtra por nivel o palabra clave.</p>
         </div>
     </section>
 
     <section class="section">
         <div class="container">
-            <form class="filters" th:action="@{/cursos}" method="get" role="search" aria-label="Buscar cursos">
+            <form id="form-filtros" class="filters" th:action="@{/cursos}" method="get" role="search" aria-label="Buscar cursos">
                 <div class="field">
                     <label class="label" for="q">Buscar</label>
                     <input class="input" id="q" name="q" type="search" placeholder="Java, testing, Spring..." th:value="${q}">
@@ -26,13 +26,19 @@
                     </select>
                 </div>
                 <div class="field field-action">
-                    <button class="btn btn-primary" type="submit">Filtrar</button>
+                    <button id="btn-filtrar" class="btn btn-primary" type="submit">Filtrar</button>
                 </div>
             </form>
 
-            <p class="muted results-count" th:text="${#lists.size(courses)} + ' curso(s) encontrado(s)'">0 cursos</p>
+            <div class="filter-status" aria-live="polite">
+                <p class="muted results-count" id="results-count" th:text="${#lists.size(courses)} + ' curso(s) encontrado(s)'">0 cursos</p>
+                <p class="active-filter" th:if="${nivelActivo != null and !nivelActivo.isEmpty()}">
+                    Filtro activo: <span class="badge" th:text="${nivelActivo}" aria-current="true">Nivel</span>
+                    <a class="link-arrow" th:href="@{/cursos}">Quitar filtro</a>
+                </p>
+            </div>
 
-            <div class="empty-state" th:if="${#lists.isEmpty(courses)}">
+            <div class="empty-state" id="empty-catalogo" th:if="${#lists.isEmpty(courses)}" role="status">
                 <h2>No encontramos cursos</h2>
                 <p class="muted">Prueba con otra palabra o limpia los filtros.</p>
                 <a class="btn btn-secondary" th:href="@{/cursos}">Limpiar filtros</a>

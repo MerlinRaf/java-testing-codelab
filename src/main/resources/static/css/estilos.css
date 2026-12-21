@@ -129,3 +129,15 @@ summary { cursor: pointer; font-weight: 600; }
   .nav-list a { display: block; padding: .85rem .9rem; }
   .nav-cta.btn-primary { margin-left: 0; text-align: center; }
 }
+/* v8 - tipografía, ritmo y jerarquía */
+body { line-height: 1.6; }
+h1 { letter-spacing: -0.02em; }
+h2 { letter-spacing: -0.01em; }
+.section { padding: 3.5rem 0; }
+.page-hero { padding: 3.25rem 0 1.75rem; }
+.lead { font-size: 1.12rem; }
+.course-card { padding: 1.5rem; gap: .85rem; }
+.card-title { font-size: 1.3rem; line-height: 1.25; }
+.filter-status { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin:.5rem 0 1rem; }
+.active-filter { margin:0; display:flex; gap:.5rem; align-items:center; color: var(--muted); }
+#results-count { margin: 0; font-weight: 600; }
