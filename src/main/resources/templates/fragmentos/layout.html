@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content, page)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeLab: academia web de cursos de programación.">
+    <title th:text="${title}">CodeLab</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-wrap">
+        <a class="brand" th:href="@{/}" aria-label="CodeLab inicio">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-name">CodeLab</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a th:href="@{/}" th:classappend="${page == 'inicio'} ? 'active' : ''"
+                       th:attr="aria-current=${page == 'inicio'} ? 'page' : null">Inicio</a></li>
+                <li><a th:href="@{/cursos}" th:classappend="${page == 'cursos'} ? 'active' : ''"
+                       th:attr="aria-current=${page == 'cursos'} ? 'page' : null">Cursos</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="contenido-principal">
+    <div th:replace="${content}"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-bottom">
+        <p><strong>CodeLab</strong> · Academia de programación</p>
+        <p class="muted">Versión 1 — Fundamentos y diseño de pruebas</p>
+    </div>
+</footer>
+</body>
+</html>

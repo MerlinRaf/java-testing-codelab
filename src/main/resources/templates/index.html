@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/layout :: layout('CodeLab | Aprende programación', ~{::section}, 'inicio')}">
+<section>
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow">Academia de programación</p>
+            <h1>Aprende a programar paso a paso.</h1>
+            <p class="lead">CodeLab es una academia web de cursos de programación. Practica con proyectos reales y construye bases sólidas en Java y desarrollo web.</p>
+            <p class="hero-actions">
+                <a class="btn btn-primary" th:href="@{/cursos}">Ver cursos</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Catálogo</p>
+                    <h2>Cursos destacados</h2>
+                </div>
+                <a class="link-arrow" th:href="@{/cursos}">Ver todos</a>
+            </div>
+            <div class="cards-grid">
+                <article class="course-card" th:each="course : ${featuredCourses}">
+                    <p class="badge" th:text="${course.nivel}">Nivel</p>
+                    <h3 th:text="${course.nombre}">Curso</h3>
+                    <p class="muted" th:text="${course.descripcion}">Descripción</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</section>
+</html>
