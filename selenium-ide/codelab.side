@@ -1,0 +1,32 @@
+{
+  "id": "codelab-ide-project",
+  "version": "2.0",
+  "name": "CodeLab",
+  "url": "http://localhost:8080",
+  "tests": [{
+    "id": "t1",
+    "name": "Recorrido catálogo y contacto",
+    "commands": [
+      { "id": "1", "comment": "Abrir portada", "command": "open", "target": "/", "targets": [], "value": "" },
+      { "id": "2", "comment": "Ir a cursos", "command": "click", "target": "linkText=Cursos", "targets": [], "value": "" },
+      { "id": "3", "comment": "Buscar Java", "command": "type", "target": "id=q", "targets": [], "value": "Java" },
+      { "id": "4", "comment": "Filtrar", "command": "click", "target": "css=button.btn.btn-primary", "targets": [], "value": "" },
+      { "id": "5", "comment": "Ir a contacto", "command": "click", "target": "linkText=Contacto", "targets": [], "value": "" },
+      { "id": "6", "comment": "Nombre", "command": "type", "target": "id=nombre", "targets": [], "value": "Ana" },
+      { "id": "7", "comment": "Correo", "command": "type", "target": "id=correo", "targets": [], "value": "ana@correo.com" },
+      { "id": "8", "comment": "Mensaje", "command": "type", "target": "id=mensaje", "targets": [], "value": "Hola quiero información del curso" },
+      { "id": "9", "comment": "Enviar", "command": "click", "target": "css=button[type='submit']", "targets": [], "value": "" },
+      { "id": "10", "comment": "Ver confirmación", "command": "assertText", "target": "id=contact-success", "targets": [], "value": "¡Gracias! Tu mensaje fue recibido. Te responderemos pronto." }
+    ]
+  }],
+  "suites": [{
+    "id": "s1",
+    "name": "Suite básica",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["t1"]
+  }],
+  "urls": ["http://localhost:8080/"],
+  "plugins": []
+}
