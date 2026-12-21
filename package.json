@@ -1,0 +1,7 @@
+{
+  "name": "codelab",
+  "private": true,
+  "scripts": {
+    "test:api": "npx --yes newman run postman/CodeLab.postman_collection.json --env-var baseUrl=http://localhost:8080 --reporters cli"
+  }
+}
