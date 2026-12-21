@@ -9,6 +9,7 @@
             <p class="lead">CodeLab es una academia web de cursos de programación. Practica con proyectos reales y construye bases sólidas en Java y desarrollo web.</p>
             <p class="hero-actions">
                 <a class="btn btn-primary" th:href="@{/cursos}">Ver cursos</a>
+                <a class="btn btn-secondary" th:href="@{/contacto}">Contacto</a>
             </p>
         </div>
     </section>
@@ -28,6 +29,49 @@
                     <h3 th:text="${course.nombre}">Curso</h3>
                     <p class="muted" th:text="${course.descripcion}">Descripción</p>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="gestor-tareas" aria-labelledby="titulo-tareas">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Práctica</p>
+                    <h2 id="titulo-tareas">Gestor de tareas</h2>
+                    <p class="muted">Un mini gestor para practicar validación, controladores y pruebas.</p>
+                </div>
+            </div>
+
+            <div class="task-layout">
+                <form class="task-form" th:action="@{/tareas}" method="post">
+                    <label class="label" for="titulo-tarea">Nueva tarea</label>
+                    <div class="task-input-row">
+                        <input id="titulo-tarea" name="titulo" class="input" type="text" placeholder="Ej. Escribir pruebas unitarias" required maxlength="80">
+                        <button class="btn btn-primary" type="submit">Agregar</button>
+                    </div>
+                    <p class="form-hint">Mínimo 1 carácter. Máximo 80.</p>
+                    <p class="alert alert-error" th:if="${taskError}" th:text="${taskError}"></p>
+                    <p class="alert alert-success" th:if="${taskMessage}" th:text="${taskMessage}"></p>
+                </form>
+
+                <div class="task-list-wrap" aria-live="polite">
+                    <p class="muted" th:if="${#lists.isEmpty(tasks)}">No hay tareas todavía. Agrega la primera.</p>
+                    <ul class="task-list" th:if="${!#lists.isEmpty(tasks)}">
+                        <li class="task-item" th:each="task : ${tasks}">
+                            <form th:action="@{'/tareas/' + ${task.id} + '/toggle'}" method="post" class="task-toggle-form">
+                                <button class="task-toggle" type="submit"
+                                        th:attr="aria-label=${task.completada} ? 'Marcar como pendiente' : 'Marcar como completada'">
+                                    <span th:text="${task.completada} ? '✓' : '○'"></span>
+                                </button>
+                            </form>
+                            <span class="task-title" th:text="${task.titulo}" th:classappend="${task.completada} ? 'done' : ''">Tarea</span>
+                            <form th:action="@{'/tareas/' + ${task.id} + '/eliminar'}" method="post">
+                                <button class="btn-icon" type="submit" aria-label="Eliminar tarea">✕</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>

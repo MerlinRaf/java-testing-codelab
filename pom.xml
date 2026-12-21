@@ -14,7 +14,7 @@
     <artifactId>codelab</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>codelab</name>
-    <description>CodeLab - Semana 1: fundamentos y diseÃ±o de pruebas</description>
+    <description>CodeLab - Academia de programación</description>
 
     <properties>
         <java.version>21</java.version>
@@ -29,10 +29,19 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -46,4 +55,3 @@
         </plugins>
     </build>
 </project>
-

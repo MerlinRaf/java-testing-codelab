@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/layout :: layout('Contacto | CodeLab', ~{::section}, 'contacto')}">
+<section>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">Contacto</p>
+            <h1>Hablemos de tu aprendizaje</h1>
+            <p class="lead">Déjanos un mensaje y te responderemos con la ruta recomendada.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container contact-layout">
+            <div>
+                <form id="form-contacto" class="form-card" th:action="@{/contacto}" th:object="${contactForm}" method="post" novalidate>
+                    <div class="field">
+                        <label class="label" for="nombre">Nombre</label>
+                        <input class="input" id="nombre" type="text" th:field="*{nombre}" required aria-describedby="nombre-help" autocomplete="name">
+                        <p id="nombre-help" class="form-hint">Tu nombre completo.</p>
+                        <p class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+                    </div>
+                    <div class="field">
+                        <label class="label" for="correo">Correo</label>
+                        <input class="input" id="correo" type="email" th:field="*{correo}" required aria-describedby="correo-help" autocomplete="email" inputmode="email">
+                        <p id="correo-help" class="form-hint">Nunca compartiremos tu correo.</p>
+                        <p class="field-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+                    </div>
+                    <div class="field">
+                        <label class="label" for="mensaje">Mensaje</label>
+                        <textarea class="input textarea" id="mensaje" th:field="*{mensaje}" rows="5" required aria-describedby="mensaje-help mensaje-count" minlength="10" maxlength="500"></textarea>
+                        <div class="field-meta">
+                            <p id="mensaje-help" class="form-hint">Cuéntanos qué quieres aprender (mínimo 10 caracteres).</p>
+                            <p id="mensaje-count" class="form-hint" aria-live="polite">0 / 500</p>
+                        </div>
+                        <p class="field-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
+                    </div>
+
+                    <div class="alert alert-error" th:if="${#fields.hasAnyErrors()}" tabindex="-1" id="contact-error-summary">
+                        Revisa los campos marcados antes de enviar.
+                    </div>
+                    <div class="alert alert-success" th:if="${contactSuccess}" th:text="${contactSuccess}" tabindex="-1" id="contact-success"></div>
+
+                    <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+                </form>
+            </div>
+
+            <aside class="contact-aside">
+                <div class="info-card">
+                    <h2>Información</h2>
+                    <ul class="info-list">
+                        <li><strong>Correo:</strong> hola@codelab.dev</li>
+                        <li><strong>Horario:</strong> Lun a Vie, 9:00 - 18:00</li>
+                        <li><strong>Modalidad:</strong> Online, práctica guiada</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h2>Preguntas frecuentes</h2>
+                    <details>
+                        <summary>¿Necesito experiencia previa?</summary>
+                        <p class="muted">No. La ruta inicial empieza desde cero.</p>
+                    </details>
+                    <details>
+                        <summary>¿Los cursos incluyen pruebas?</summary>
+                        <p class="muted">Sí, el enfoque del proyecto es aprender construyendo y probando.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo practicar con el código?</summary>
+                        <p class="muted">Sí. El proyecto está pensado para evolucionar por versiones.</p>
+                    </details>
+                </div>
+            </aside>
+        </div>
+    </section>
+</section>
+</html>
