@@ -5,16 +5,45 @@
     <section class="page-hero">
         <div class="container">
             <p class="eyebrow">Catálogo</p>
-            <h1>Cursos disponibles</h1>
-            <p class="lead">Un listado sencillo de los cursos de CodeLab.</p>
+            <h1>Cursos para avanzar paso a paso</h1>
+            <p class="lead">Explora el catálogo y filtra por nivel o palabra clave.</p>
         </div>
     </section>
 
     <section class="section">
         <div class="container">
-            <div class="cards-grid">
+            <form class="filters" th:action="@{/cursos}" method="get" role="search" aria-label="Buscar cursos">
+                <div class="field">
+                    <label class="label" for="q">Buscar</label>
+                    <input class="input" id="q" name="q" type="search" placeholder="Java, testing, Spring..." th:value="${q}">
+                </div>
+                <div class="field">
+                    <label class="label" for="nivel">Nivel</label>
+                    <select class="input" id="nivel" name="nivel">
+                        <option value="" th:selected="${nivelActivo == ''}">Todos</option>
+                        <option th:each="n : ${niveles}" th:value="${n}" th:text="${n}"
+                                th:selected="${#strings.equalsIgnoreCase(n, nivelActivo)}">Nivel</option>
+                    </select>
+                </div>
+                <div class="field field-action">
+                    <button class="btn btn-primary" type="submit">Filtrar</button>
+                </div>
+            </form>
+
+            <p class="muted results-count" th:text="${#lists.size(courses)} + ' curso(s) encontrado(s)'">0 cursos</p>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(courses)}">
+                <h2>No encontramos cursos</h2>
+                <p class="muted">Prueba con otra palabra o limpia los filtros.</p>
+                <a class="btn btn-secondary" th:href="@{/cursos}">Limpiar filtros</a>
+            </div>
+
+            <div class="cards-grid" th:if="${!#lists.isEmpty(courses)}">
                 <article class="course-card" th:each="course : ${courses}">
-                    <p class="badge" th:text="${course.nivel}">Nivel</p>
+                    <div class="card-top">
+                        <p class="badge" th:text="${course.nivel}">Nivel</p>
+                        <p class="muted instructor" th:text="${course.instructor}">Instructor</p>
+                    </div>
                     <h2 class="card-title" th:text="${course.nombre}">Curso</h2>
                     <p class="muted" th:text="${course.descripcion}">Descripción</p>
                 </article>
