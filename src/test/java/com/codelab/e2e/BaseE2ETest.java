@@ -7,10 +7,14 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.edge.EdgeDriverService;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
+import java.io.File;
 import java.time.Duration;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -32,7 +36,27 @@ public abstract class BaseE2ETest {
                 EdgeOptions options = new EdgeOptions();
                 if (headless) options.addArguments("--headless=new");
                 options.addArguments("--window-size=1366,900");
-                driver = new EdgeDriver(options);
+                String edgeDriverPath = System.getProperty("edgeDriverPath", "C:\\drivers\\msedgedriver.exe");
+                File driverFile = new File(edgeDriverPath);
+                if (driverFile.exists()) {
+                    EdgeDriverService service = new EdgeDriverService.Builder()
+                            .usingDriverExecutable(driverFile)
+                            .build();
+                    driver = new EdgeDriver(service, options);
+                } else {
+                    driver = new EdgeDriver(options);
+                }
+            }
+            case "firefox" -> {
+                FirefoxOptions options = new FirefoxOptions();
+                if (headless) options.addArguments("-headless");
+                options.addArguments("--width=1366");
+                options.addArguments("--height=900");
+                String ffBinary = System.getProperty("firefoxBinary");
+                if (ffBinary != null && !ffBinary.isBlank()) {
+                    options.setBinary(ffBinary);
+                }
+                driver = new FirefoxDriver(options);
             }
             case "chrome" -> {
                 ChromeOptions options = new ChromeOptions();
@@ -40,7 +64,7 @@ public abstract class BaseE2ETest {
                 options.addArguments("--window-size=1366,900");
                 driver = new ChromeDriver(options);
             }
-            default -> throw new IllegalArgumentException("Navegador no soportado en este entorno: " + browser + ". Usa -Dbrowser=chrome o -Dbrowser=edge");
+            default -> throw new IllegalArgumentException("Navegador no soportado: " + browser + ". Usa chrome, edge o firefox");
         }
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         baseUrl = "http://localhost:" + port;
