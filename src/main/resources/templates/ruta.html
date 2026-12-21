@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/layout :: layout('Ruta de aprendizaje | CodeLab', ~{::section}, 'ruta')}">
+<section>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">Ruta</p>
+            <h1>Ruta de aprendizaje</h1>
+            <p class="lead">Un recorrido por fases para dominar Java web y testing de forma progresiva.</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <ol class="route-list">
+                <li class="route-item">
+                    <h2>Fase 1: Fundamentos Java</h2>
+                    <p class="muted">Sintaxis, POO, colecciones y buenas prácticas.</p>
+                    <p><a class="link-arrow" th:href="@{/cursos/java-desde-cero}">Ver curso recomendado</a></p>
+                </li>
+                <li class="route-item">
+                    <h2>Fase 2: Web con Spring Boot</h2>
+                    <p class="muted">Controladores, plantillas, validación y estructura MVC.</p>
+                    <p><a class="link-arrow" th:href="@{/cursos/spring-boot-web}">Ver curso recomendado</a></p>
+                </li>
+                <li class="route-item">
+                    <h2>Fase 3: Testing automatizado</h2>
+                    <p class="muted">JUnit, Mockito, integración y calidad continua.</p>
+                    <p><a class="link-arrow" th:href="@{/cursos/testing-automatizado}">Ver curso recomendado</a></p>
+                </li>
+                <li class="route-item">
+                    <h2>Fase 4: E2E con Selenium</h2>
+                    <p class="muted">Pruebas de interfaz, Page Object Model y cross-browser.</p>
+                    <p><a class="link-arrow" th:href="@{/cursos/selenium-e2e}">Ver curso recomendado</a></p>
+                </li>
+            </ol>
+        </div>
+    </section>
+</section>
+</html>

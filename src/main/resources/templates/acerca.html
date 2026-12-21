@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/layout :: layout('Acerca de | CodeLab', ~{::section}, 'acerca')}">
+<section>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">Acerca</p>
+            <h1>Sobre CodeLab</h1>
+            <p class="lead">CodeLab es un proyecto formativo para practicar desarrollo web con Java y una estrategia de pruebas por capas.</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container about-grid">
+            <div class="info-card">
+                <h2>Objetivo</h2>
+                <p class="muted">Construir una aplicación web realista y asegurar su calidad con pruebas unitarias, de integración y E2E.</p>
+            </div>
+            <div class="info-card">
+                <h2>Stack</h2>
+                <p class="muted">Java 21, Spring Boot, Thymeleaf, JUnit 5, Mockito, Selenium y TestNG (en versiones posteriores).</p>
+            </div>
+            <div class="info-card">
+                <h2>Enfoque</h2>
+                <p class="muted">Evolución por versiones semanales, manteniendo funcionalidad y mejorando diseño, accesibilidad y automatización.</p>
+            </div>
+        </div>
+    </section>
+</section>
+</html>

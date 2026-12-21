@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Página no encontrada | CodeLab</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="error-page">
+<main class="container error-wrap" id="contenido-principal">
+    <p class="eyebrow">Error 404</p>
+    <h1>No encontramos esta página</h1>
+    <p class="lead">El enlace puede estar roto o la página ya no existe.</p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" th:href="@{/}">Ir al inicio</a>
+        <a class="btn btn-secondary" th:href="@{/cursos}">Ver cursos</a>
+    </div>
+    <form class="error-search" th:action="@{/cursos}" method="get" role="search" aria-label="Buscar cursos">
+        <label class="label" for="q-404">Buscar un curso</label>
+        <div class="task-input-row">
+            <input class="input" id="q-404" name="q" type="search" placeholder="Ej. Java, testing...">
+            <button class="btn btn-primary" type="submit">Buscar</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

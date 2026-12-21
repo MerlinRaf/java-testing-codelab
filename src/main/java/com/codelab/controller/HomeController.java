@@ -1,6 +1,5 @@
 package com.codelab.controller;
 
-import com.codelab.model.Course;
 import com.codelab.service.CourseService;
 import com.codelab.service.TaskService;
 import org.springframework.stereotype.Controller;
@@ -37,6 +36,16 @@ public class HomeController {
         model.addAttribute("q", q == null ? "" : q);
         model.addAttribute("nivelActivo", nivel == null ? "" : nivel);
         return "cursos";
+    }
+
+    @GetMapping("/ruta")
+    public String ruta() {
+        return "ruta";
+    }
+
+    @GetMapping("/acerca")
+    public String acerca() {
+        return "acerca";
     }
 
     @PostMapping("/tareas")

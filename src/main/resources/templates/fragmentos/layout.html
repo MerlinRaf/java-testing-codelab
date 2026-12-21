@@ -8,34 +8,57 @@
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 <header class="site-header">
     <div class="container nav-wrap">
         <a class="brand" th:href="@{/}" aria-label="CodeLab inicio">
             <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
             <span class="brand-name">CodeLab</span>
         </a>
-        <nav class="main-nav" aria-label="Navegación principal">
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+            <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
             <ul class="nav-list">
-                <li><a th:href="@{/}" th:classappend="${page == 'inicio'} ? 'active' : ''"
-                       th:attr="aria-current=${page == 'inicio'} ? 'page' : null">Inicio</a></li>
-                <li><a th:href="@{/cursos}" th:classappend="${page == 'cursos'} ? 'active' : ''"
-                       th:attr="aria-current=${page == 'cursos'} ? 'page' : null">Cursos</a></li>
-                <li><a th:href="@{/contacto}" th:classappend="${page == 'contacto'} ? 'active' : ''"
-                       th:attr="aria-current=${page == 'contacto'} ? 'page' : null">Contacto</a></li>
+                <li><a th:href="@{/}" th:classappend="${page == 'inicio'} ? 'active' : ''" th:attr="aria-current=${page == 'inicio'} ? 'page' : null">Inicio</a></li>
+                <li><a th:href="@{/cursos}" th:classappend="${page == 'cursos'} ? 'active' : ''" th:attr="aria-current=${page == 'cursos'} ? 'page' : null">Cursos</a></li>
+                <li><a th:href="@{/ruta}" th:classappend="${page == 'ruta'} ? 'active' : ''" th:attr="aria-current=${page == 'ruta'} ? 'page' : null">Ruta</a></li>
+                <li><a th:href="@{/acerca}" th:classappend="${page == 'acerca'} ? 'active' : ''" th:attr="aria-current=${page == 'acerca'} ? 'page' : null">Acerca</a></li>
+                <li><a class="btn btn-primary nav-cta" th:href="@{/contacto}" th:classappend="${page == 'contacto'} ? 'active' : ''">Contacto</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
-<main id="contenido-principal">
+<main id="contenido-principal" tabindex="-1">
     <div th:replace="${content}"></div>
 </main>
 
 <footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <p class="footer-brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> CodeLab</p>
+            <p class="muted">Academia práctica de programación.</p>
+        </div>
+        <div>
+            <h2 class="footer-title">Secciones</h2>
+            <ul class="footer-links">
+                <li><a th:href="@{/cursos}">Cursos</a></li>
+                <li><a th:href="@{/ruta}">Ruta</a></li>
+                <li><a th:href="@{/contacto}">Contacto</a></li>
+                <li><a th:href="@{/acerca}">Acerca</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="footer-title">Proyecto</h2>
+            <p class="muted">Java Testing · CodeLab</p>
+            <p class="muted version-badge">Versión 4</p>
+        </div>
+    </div>
     <div class="container footer-bottom">
-        <p><strong>CodeLab</strong> · Academia de programación</p>
-        <p class="muted">Versión 3 — JUnit 5 y Mockito</p>
+        <p>© 2026 CodeLab. Proyecto formativo.</p>
     </div>
 </footer>
+<script th:src="@{/js/app.js}"></script>
 </body>
 </html>
