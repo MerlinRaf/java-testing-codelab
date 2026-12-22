@@ -9,14 +9,20 @@
     "commands": [
       { "id": "1", "comment": "Abrir portada", "command": "open", "target": "/", "targets": [], "value": "" },
       { "id": "2", "comment": "Ir a cursos", "command": "click", "target": "linkText=Cursos", "targets": [], "value": "" },
-      { "id": "3", "comment": "Buscar Java", "command": "type", "target": "id=q", "targets": [], "value": "Java" },
-      { "id": "4", "comment": "Filtrar", "command": "click", "target": "css=button.btn.btn-primary", "targets": [], "value": "" },
-      { "id": "5", "comment": "Ir a contacto", "command": "click", "target": "linkText=Contacto", "targets": [], "value": "" },
-      { "id": "6", "comment": "Nombre", "command": "type", "target": "id=nombre", "targets": [], "value": "Ana" },
-      { "id": "7", "comment": "Correo", "command": "type", "target": "id=correo", "targets": [], "value": "ana@correo.com" },
-      { "id": "8", "comment": "Mensaje", "command": "type", "target": "id=mensaje", "targets": [], "value": "Hola quiero información del curso" },
-      { "id": "9", "comment": "Enviar", "command": "click", "target": "css=button[type='submit']", "targets": [], "value": "" },
-      { "id": "10", "comment": "Ver confirmación", "command": "assertText", "target": "id=contact-success", "targets": [], "value": "¡Gracias! Tu mensaje fue recibido. Te responderemos pronto." }
+      { "id": "3", "comment": "Buscar Java (executeScript + eventos input/change, compatible con Firefox)", "command": "executeScript", "target": "var el=document.querySelector('#q'); el.value='Java'; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));", "targets": [], "value": "" },
+      { "id": "4", "comment": "Verificar valor del buscador", "command": "assertValue", "target": "id=q", "targets": [], "value": "Java" },
+      { "id": "5", "comment": "Filtrar", "command": "click", "target": "id=btn-filtrar", "targets": [], "value": "" },
+      { "id": "6", "comment": "Verificar resultados del filtro", "command": "assertText", "target": "id=results-count", "targets": [], "value": "2 curso(s) encontrado(s)" },
+      { "id": "7", "comment": "Ir a contacto", "command": "click", "target": "linkText=Contacto", "targets": [], "value": "" },
+      { "id": "8", "comment": "Nombre (executeScript + input/change)", "command": "executeScript", "target": "var el=document.querySelector('#nombre'); el.value='Ana'; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));", "targets": [], "value": "" },
+      { "id": "9", "comment": "Verificar nombre", "command": "assertValue", "target": "id=nombre", "targets": [], "value": "Ana" },
+      { "id": "10", "comment": "Correo (executeScript + input/change)", "command": "executeScript", "target": "var el=document.querySelector('#correo'); el.value='ana@correo.com'; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));", "targets": [], "value": "" },
+      { "id": "11", "comment": "Verificar correo", "command": "assertValue", "target": "id=correo", "targets": [], "value": "ana@correo.com" },
+      { "id": "12", "comment": "Mensaje (executeScript + input/change)", "command": "executeScript", "target": "var el=document.querySelector('#mensaje'); el.value='Hola quiero información del curso'; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));", "targets": [], "value": "" },
+      { "id": "13", "comment": "Verificar mensaje", "command": "assertValue", "target": "id=mensaje", "targets": [], "value": "Hola quiero información del curso" },
+      { "id": "14", "comment": "Verificar contador de caracteres (evento input)", "command": "assertText", "target": "id=mensaje-count", "targets": [], "value": "33 / 500" },
+      { "id": "15", "comment": "Enviar", "command": "click", "target": "id=btn-enviar-contacto", "targets": [], "value": "" },
+      { "id": "16", "comment": "Ver confirmación", "command": "assertText", "target": "id=contact-success", "targets": [], "value": "¡Gracias! Tu mensaje fue recibido. Te responderemos pronto." }
     ]
   }],
   "suites": [{
