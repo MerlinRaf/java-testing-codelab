@@ -1,39 +1,60 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/layout :: layout('Ruta de aprendizaje | CodeLab', ~{::section}, 'ruta')}">
+      th:replace="~{fragmentos/layout :: layout('Ruta de aprendizaje | CodeLab', ~{::section}, 'ruta', ~{::script})}">
 <section>
     <section class="page-hero">
         <div class="container">
             <p class="eyebrow">Ruta</p>
             <h1>Ruta de aprendizaje</h1>
-            <p class="lead">Un recorrido por fases para dominar Java web y testing de forma progresiva.</p>
+            <p class="lead">Un camino simple para avanzar desde lo básico hasta pruebas automatizadas.</p>
         </div>
     </section>
+
     <section class="section">
         <div class="container">
             <ol class="route-list">
                 <li class="route-item">
-                    <h2>Fase 1: Fundamentos Java</h2>
-                    <p class="muted">Sintaxis, POO, colecciones y buenas prácticas.</p>
-                    <p><a class="link-arrow" th:href="@{/cursos/java-desde-cero}">Ver curso recomendado</a></p>
+                    <span class="route-step">1</span>
+                    <div>
+                        <h2>Fundamentos de Java</h2>
+                        <p class="muted">Sintaxis, tipos, control de flujo y clases.</p>
+                    </div>
                 </li>
                 <li class="route-item">
-                    <h2>Fase 2: Web con Spring Boot</h2>
-                    <p class="muted">Controladores, plantillas, validación y estructura MVC.</p>
-                    <p><a class="link-arrow" th:href="@{/cursos/spring-boot-web}">Ver curso recomendado</a></p>
+                    <span class="route-step">2</span>
+                    <div>
+                        <h2>Spring Boot Web</h2>
+                        <p class="muted">Controladores, vistas con Thymeleaf y formularios.</p>
+                    </div>
                 </li>
                 <li class="route-item">
-                    <h2>Fase 3: Testing automatizado</h2>
-                    <p class="muted">JUnit, Mockito, integración y calidad continua.</p>
-                    <p><a class="link-arrow" th:href="@{/cursos/testing-automatizado}">Ver curso recomendado</a></p>
+                    <span class="route-step">3</span>
+                    <div>
+                        <h2>Pruebas unitarias e integración</h2>
+                        <p class="muted">JUnit 5, Mockito y pruebas de controladores.</p>
+                    </div>
                 </li>
                 <li class="route-item">
-                    <h2>Fase 4: E2E con Selenium</h2>
-                    <p class="muted">Pruebas de interfaz, Page Object Model y cross-browser.</p>
-                    <p><a class="link-arrow" th:href="@{/cursos/selenium-e2e}">Ver curso recomendado</a></p>
+                    <span class="route-step">4</span>
+                    <div>
+                        <h2>Automatización E2E</h2>
+                        <p class="muted">Selenium WebDriver y buenas prácticas de localización.</p>
+                    </div>
                 </li>
             </ol>
         </div>
     </section>
 </section>
+<script th:inline="javascript">
+(function(){
+  var items = ["Fundamentos de Java","Spring Boot Web","Pruebas unitarias e integración","Automatización E2E"];
+  var ld={"@context":"https://schema.org","@graph":[
+    {"@type":"WebPage","name":"Ruta de aprendizaje","url":window.location.origin+"/ruta","inLanguage":"es"},
+    {"@type":"ItemList","name":"Ruta de aprendizaje CodeLab","itemListElement": items.map(function(n,i){
+      return {"@type":"ListItem","position":i+1,"name":n};
+    })}
+  ]};
+  var s=document.createElement('script'); s.type='application/ld+json'; s.text=JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
 </html>

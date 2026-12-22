@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/layout :: layout('Cursos | CodeLab', ~{::section}, 'cursos')}">
+      th:replace="~{fragmentos/layout :: layout('Cursos | CodeLab', ~{::section}, 'cursos', ~{::script})}">
 <section>
     <section class="page-hero">
         <div class="container">
@@ -52,9 +52,25 @@
                     </div>
                     <h2 class="card-title" th:text="${course.nombre}">Curso</h2>
                     <p class="muted" th:text="${course.descripcion}">Descripción</p>
+                    <p class="card-meta"><span th:text="${course.duracion}">Duración</span> · <strong th:text="${course.precio}">Precio</strong></p>
+                    <a class="link-arrow course-link" th:href="@{'/cursos/' + ${course.slug}}" th:text="'Ver detalle'">Ver detalle</a>
                 </article>
             </div>
         </div>
     </section>
 </section>
+<script th:inline="javascript">
+(function(){
+  var courses = /*[[${courses}]]*/ [];
+  var ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Catálogo de cursos CodeLab",
+    "hasPart": courses.map(function(c){
+      return {"@type":"Course","name":c.nombre,"description":c.descripcion,"url": window.location.origin + "/cursos/" + c.slug};
+    })
+  };
+  var s = document.createElement('script'); s.type='application/ld+json'; s.text = JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
 </html>

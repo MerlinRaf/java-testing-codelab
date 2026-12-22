@@ -14,13 +14,17 @@ import java.util.stream.Collectors;
 public class CourseService {
     private final List<Course> courses = List.of(
             new Course("java-desde-cero", "Java desde cero", "Inicial",
-                    "Aprende la base de Java con ejercicios prácticos y proyectos pequeños.", "Ana Torres"),
+                    "Aprende la base de Java con ejercicios prácticos y proyectos pequeños.", "Ana Torres",
+                    "6 semanas", "S/ 0", List.of("Sintaxis y tipos", "Condicionales y bucles", "Clases y objetos", "Proyecto: consola")),
             new Course("spring-boot-web", "Spring Boot Web", "Intermedio",
-                    "Construye aplicaciones web con Spring Boot, MVC y Thymeleaf.", "Luis Pérez"),
+                    "Construye aplicaciones web con Spring Boot, MVC y Thymeleaf.", "Luis Pérez",
+                    "8 semanas", "S/ 120", List.of("Controladores y vistas", "Formularios y validación", "Persistencia básica", "Proyecto: app web")),
             new Course("testing-automatizado", "Testing automatizado con Java", "Intermedio",
-                    "Domina JUnit y pruebas automatizadas para proyectos reales.", "Marta Ríos"),
+                    "Domina JUnit y pruebas automatizadas para proyectos reales.", "Marta Ríos",
+                    "5 semanas", "S/ 100", List.of("JUnit 5", "Mockito", "Pruebas de integración", "Cobertura y buenas prácticas")),
             new Course("selenium-e2e", "Selenium E2E para web apps", "Avanzado",
-                    "Automatiza flujos críticos de usuario con Selenium WebDriver.", "Carlos Vega")
+                    "Automatiza flujos críticos de usuario con Selenium WebDriver.", "Carlos Vega",
+                    "4 semanas", "S/ 150", List.of("Localizadores", "Esperas y sincronización", "Page Object Model", "Cross-browser"))
     );
 
     public List<Course> findAll() {

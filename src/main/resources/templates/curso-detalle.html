@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/layout :: layout(${course.nombre} + ' | CodeLab', ~{::section}, 'cursos', ~{::script})}">
+<section>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow"><a class="link-arrow" th:href="@{/cursos}">← Volver al catálogo</a></p>
+            <p class="badge" id="course-level" th:text="${course.nivel}">Nivel</p>
+            <h1 id="course-title" th:text="${course.nombre}">Curso</h1>
+            <p class="lead" id="course-description" th:text="${course.descripcion}">Descripción</p>
+            <div class="course-meta" aria-label="Datos del curso">
+                <span class="meta-item">Instructor: <strong id="course-instructor" th:text="${course.instructor}">Instructor</strong></span>
+                <span class="meta-item">Duración: <strong id="course-duration" th:text="${course.duracion}">Duración</strong></span>
+                <span class="meta-item">Precio: <strong id="course-price" th:text="${course.precio}">Precio</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container course-detail-layout">
+            <div class="course-main">
+                <h2>Temario</h2>
+                <p class="muted">Contenido del curso (despliega para ver los temas).</p>
+                <div class="syllabus" id="course-syllabus">
+                    <details class="syllabus-item" th:each="tema,iter : ${course.temario}" th:attr="open=${iter.index == 0} ? 'open' : null">
+                        <summary th:text="${'Módulo ' + (iter.index + 1) + ': ' + tema}">Módulo</summary>
+                        <p class="muted">Práctica guiada y ejercicios sobre <span th:text="${tema}">tema</span>.</p>
+                    </details>
+                </div>
+            </div>
+
+            <aside class="course-aside" aria-labelledby="inscripcion-titulo">
+                <div class="info-card enroll-card">
+                    <p class="eyebrow">Inscripción</p>
+                    <h2 id="inscripcion-titulo">Inscríbete en este curso</h2>
+                    <p class="muted">Inscripción simulada (proyecto formativo).</p>
+                    <p class="price-tag" th:text="${course.precio}">S/ 0</p>
+                    <form id="enroll-form" class="stack-form" novalidate>
+                        <label class="label" for="enroll-name">Nombre</label>
+                        <input class="input" id="enroll-name" name="nombre" type="text" placeholder="Tu nombre" required>
+                        <label class="label" for="enroll-email">Correo</label>
+                        <input class="input" id="enroll-email" name="correo" type="email" placeholder="tu@correo.com" required>
+                        <button id="btn-inscribirme" class="btn btn-primary" type="submit">Inscribirme</button>
+                        <p id="enroll-result" class="alert alert-success" role="status" aria-live="polite" hidden></p>
+                    </form>
+                    <hr class="divider">
+                    <button id="btn-compartir" class="btn btn-secondary" type="button"
+                            th:attr="data-title=${course.nombre},data-url=@{'/cursos/' + ${course.slug}}">Compartir curso</button>
+                    <p id="share-result" class="form-hint" role="status" aria-live="polite"></p>
+                    <p class="form-note">El enlace a GitHub se agregará cuando esté disponible. <span class="muted">(Pendiente)</span></p>
+                </div>
+            </aside>
+        </div>
+    </section>
+</section>
+<script th:inline="javascript">
+(function(){
+  var course = {
+    slug: /*[[${course.slug}]]*/ 'curso',
+    name: /*[[${course.nombre}]]*/ 'Curso',
+    description: /*[[${course.descripcion}]]*/ '',
+    provider: 'CodeLab',
+    instructor: /*[[${course.instructor}]]*/ '',
+    price: /*[[${course.precio}]]*/ 'S/ 0'
+  };
+  var origin = window.location.origin;
+  var ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Course",
+        "name": course.name,
+        "description": course.description,
+        "provider": {"@type": "Organization", "name": course.provider, "sameAs": "https://codelab.local"},
+        "instructor": {"@type": "Person", "name": course.instructor},
+        "offers": {"@type": "Offer", "price": course.price.replace(/[^0-9.]/g,'') || "0", "priceCurrency": "PEN", "category": "Educación"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Inicio", "item": origin + "/"},
+          {"@type": "ListItem", "position": 2, "name": "Cursos", "item": origin + "/cursos"},
+          {"@type": "ListItem", "position": 3, "name": course.name, "item": origin + "/cursos/" + course.slug}
+        ]
+      }
+    ]
+  };
+  var s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.text = JSON.stringify(ld);
+  document.head.appendChild(s);
+
+  // inscripción simulada
+  var form = document.getElementById('enroll-form');
+  var res = document.getElementById('enroll-result');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nombre = document.getElementById('enroll-name').value.trim();
+      var correo = document.getElementById('enroll-email').value.trim();
+      if(!nombre || !correo || correo.indexOf('@') === -1){
+        res.hidden = false; res.className = 'alert alert-error'; res.textContent = 'Completa nombre y un correo válido.'; res.focus && res.focus();
+        return;
+      }
+      res.hidden = false; res.className = 'alert alert-success';
+      res.textContent = '¡Listo, ' + nombre + '! Inscripción simulada registrada para ' + course.name + '.';
+    });
+  }
+
+  // compartir
+  var btn = document.getElementById('btn-compartir');
+  var out = document.getElementById('share-result');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var url = window.location.href;
+      var title = btn.getAttribute('data-title') || document.title;
+      // mostrar de inmediato (accesible) y luego intentar copiar
+      out.textContent = 'Enlace para compartir: ' + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          out.textContent = 'Enlace copiado al portapapeles.';
+        }).catch(function(){ /* se mantiene el enlace visible */ });
+      } else if (navigator.share && typeof navigator.share === 'function') {
+        try { navigator.share({title: title, text: 'Mira este curso en CodeLab', url: url}); } catch(e) { /* enlace ya visible */ }
+      }
+    });
+  }
+})();
+</script>
+</html>
