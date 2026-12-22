@@ -13,7 +13,7 @@
     <section class="section">
         <div class="container contact-layout">
             <div>
-                <form id="form-contacto" class="form-card" th:action="@{/contacto}" th:object="${contactForm}" method="post" novalidate>
+                <form id="form-contacto" class="form-card" th:action="@{/contacto}" th:object="${contactForm}" method="post" novalidate aria-label="Formulario de contacto">
                     <div class="field">
                         <label class="label" for="nombre">Nombre</label>
                         <input class="input" id="nombre" type="text" th:field="*{nombre}" required aria-describedby="nombre-help" autocomplete="name">
@@ -36,26 +36,26 @@
                         <p class="field-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
                     </div>
 
-                    <div class="alert alert-error" th:if="${#fields.hasAnyErrors()}" tabindex="-1" id="contact-error-summary">
+                    <div class="alert alert-error" th:if="${#fields.hasAnyErrors()}" tabindex="-1" id="contact-error-summary" role="alert">
                         Revisa los campos marcados antes de enviar.
                     </div>
-                    <div class="alert alert-success" th:if="${contactSuccess}" th:text="${contactSuccess}" tabindex="-1" id="contact-success"></div>
+                    <div class="alert alert-success" th:if="${contactSuccess}" th:text="${contactSuccess}" tabindex="-1" id="contact-success" role="status"></div>
 
-                    <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+                    <button class="btn btn-primary" id="btn-enviar-contacto" type="submit">Enviar mensaje</button>
                 </form>
             </div>
 
-            <aside class="contact-aside">
+            <aside class="contact-aside" aria-labelledby="info-contacto-titulo">
                 <div class="info-card">
-                    <h2>Información</h2>
+                    <h2 id="info-contacto-titulo">Información</h2>
                     <ul class="info-list">
                         <li><strong>Correo:</strong> hola@codelab.dev</li>
                         <li><strong>Horario:</strong> Lun a Vie, 9:00 - 18:00</li>
                         <li><strong>Modalidad:</strong> Online, práctica guiada</li>
                     </ul>
                 </div>
-                <div class="info-card">
-                    <h2>Preguntas frecuentes</h2>
+                <div class="info-card" aria-labelledby="faq-titulo">
+                    <h2 id="faq-titulo">Preguntas frecuentes</h2>
                     <details>
                         <summary>¿Necesito experiencia previa?</summary>
                         <p class="muted">No. La ruta inicial empieza desde cero.</p>
