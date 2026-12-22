@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Error del servidor | CodeLab</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css?v=16}">
+</head>
+<body class="error-page">
+<main class="container error-wrap" id="contenido-principal">
+    <p class="eyebrow">Error 500</p>
+    <h1>Algo salió mal</h1>
+    <p class="lead">Tuvimos un problema interno. Puedes volver al inicio o intentar de nuevo en unos minutos.</p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" th:href="@{/}">Ir al inicio</a>
+        <a class="btn btn-secondary" th:href="@{/cursos}">Ver cursos</a>
+    </div>
+    <p class="muted">Si el problema continúa, contáctanos desde la página de contacto.</p>
+</main>
+</body>
+</html>

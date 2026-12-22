@@ -39,7 +39,7 @@ class SmokeE2ETest extends BaseE2ETest {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("nombre"))).sendKeys("Ana");
         driver.findElement(By.id("correo")).sendKeys("ana@correo.com");
         driver.findElement(By.id("mensaje")).sendKeys("Hola quiero informacion del curso");
-        driver.findElement(By.cssSelector("#form-contacto button[type='submit']")).click();
+        driver.findElement(By.id("btn-enviar-contacto")).click();
         WebElement success = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("contact-success")));
         assertTrue(success.getText().contains("Gracias"));
     }

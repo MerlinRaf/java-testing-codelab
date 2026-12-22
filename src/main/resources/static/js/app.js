@@ -6,6 +6,7 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Abrir menú');
       nav.classList.remove('open');
+      document.body.classList.remove('menu-open');
     }
     toggle.addEventListener('click', function () {
       const open = toggle.getAttribute('aria-expanded') === 'true';
@@ -13,14 +14,23 @@
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', 'Cerrar menú');
       nav.classList.add('open');
+      document.body.classList.add('menu-open');
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); }
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') { closeMenu(); toggle.focus(); return; }
+      if (e.key === 'Tab') {
+        const items = Array.prototype.slice.call(nav.querySelectorAll('a[href], button:not([disabled])')).concat([toggle]);
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
     document.addEventListener('click', function (e) {
       if (toggle.getAttribute('aria-expanded') !== 'true') return;
       if (!nav.contains(e.target) && !toggle.contains(e.target)) closeMenu();
     });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 900) { document.body.classList.remove('menu-open'); } });
   }
 
   // Contador de caracteres del mensaje de contacto

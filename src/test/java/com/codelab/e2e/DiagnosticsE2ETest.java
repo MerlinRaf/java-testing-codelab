@@ -22,12 +22,12 @@ class DiagnosticsE2ETest extends BaseE2ETest {
         String msg = ex.getMessage() == null ? "" : ex.getMessage().toLowerCase();
         assertTrue(msg.contains("no such element") || msg.contains("unable to locate") || msg.contains("could not be found"),
                 "Mensaje inesperado: " + ex.getMessage());
-        // guardar evidencia del estado real de la pÃƒÂ¡gina
+        // guardar evidencia del estado real de la página
         assertNotNull(saveEvidence("diagnostico-no-such-element"));
     }
 
     @Test
-    @DisplayName("Formulario contacto invÃƒÂ¡lido: muestra errores y conserva datos")
+    @DisplayName("Formulario contacto inválido: muestra errores y conserva datos")
     void contactoInvalidoGeneraDiagnostico() {
         driver.get(baseUrl + "/contacto");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("nombre"))).sendKeys("Ana");
