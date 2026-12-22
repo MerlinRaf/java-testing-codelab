@@ -182,3 +182,9 @@ summary { padding: .25rem 0; }
 #contact-error-summary:focus { outline: 3px solid rgba(185,28,28,.25); }
 .field-error { display:block; }
 .task-list-wrap:empty { min-height: 80px; }
+/* v13 - sistema de diseño consistente */
+:root { --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --shadow-sm: 0 2px 8px rgba(18,38,63,.05); --shadow-md: 0 8px 24px rgba(18,38,63,.08); }
+.card, .course-card, .form-card, .info-card, .task-form, .task-list-wrap, .empty-state { border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.btn { border-radius: var(--radius-sm); }
+.input, select.input, textarea.input { border-radius: var(--radius-sm); }
+.hero .container { padding-top: .5rem; padding-bottom: .5rem; }
