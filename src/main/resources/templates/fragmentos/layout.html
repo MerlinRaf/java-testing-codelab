@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CodeLab: academia web de cursos de programación.">
+    <meta name="description" content="CodeLab: academia web de cursos de programaciÃ³n.">
     <title th:text="${title}">CodeLab</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
@@ -15,10 +15,10 @@
             <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
             <span class="brand-name">CodeLab</span>
         </a>
-        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
-            <span aria-hidden="true">☰</span>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menÃº">
+            <span aria-hidden="true">â˜°</span>
         </button>
-        <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <nav id="main-nav" class="main-nav" aria-label="NavegaciÃ³n principal">
             <ul class="nav-list">
                 <li><a th:href="@{/}" th:classappend="${page == 'inicio'} ? 'active' : ''" th:attr="aria-current=${page == 'inicio'} ? 'page' : null">Inicio</a></li>
                 <li><a th:href="@{/cursos}" th:classappend="${page == 'cursos'} ? 'active' : ''" th:attr="aria-current=${page == 'cursos'} ? 'page' : null">Cursos</a></li>
@@ -38,7 +38,7 @@
     <div class="container footer-grid">
         <div>
             <p class="footer-brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> CodeLab</p>
-            <p class="muted">Academia práctica de programación.</p>
+            <p class="muted">Academia prÃ¡ctica de programaciÃ³n.</p>
         </div>
         <div>
             <h2 class="footer-title">Secciones</h2>
@@ -52,13 +52,15 @@
         <div>
             <h2 class="footer-title">Proyecto</h2>
             <p class="muted">Java Testing · CodeLab</p>
-            <p class="muted version-badge">Versión 4</p>
+            <p class="muted" id="version-label">Versión 16 — entrega final</p>
+            <p class="muted version-badge">VersiÃ³n 4</p>
         </div>
     </div>
     <div class="container footer-bottom">
-        <p>© 2026 CodeLab. Proyecto formativo.</p>
+        <p>Â© 2026 CodeLab. Proyecto formativo.</p>
     </div>
 </footer>
 <script th:src="@{/js/app.js}"></script>
 </body>
 </html>
+

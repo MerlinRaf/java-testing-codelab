@@ -195,3 +195,7 @@ summary { padding: .25rem 0; }
 /* v15 - detalle visual formulario */
 .form-note { margin-top: .25rem; font-size: .9rem; color: var(--muted); }
 .contact-meta { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.35rem; }
+/* v16 - cierre visual/entrega */
+.footer-brand { font-weight: 700; display:flex; gap:.5rem; align-items:center; }
+#version-label { font-size: .9rem; opacity: .95; }
+.form-note { background:#f6fbff; border:1px solid #e3eef9; padding:.6rem .75rem; border-radius:8px; }
