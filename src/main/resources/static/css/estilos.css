@@ -156,3 +156,12 @@ details[open] { background: #f8fafc; border-radius: 8px; padding: .75rem; margin
 summary { padding: .25rem 0; }
 .alert { border-left-width: 6px; }
 .contact-aside .info-card { position: relative; }
+/* v10 - cabecera/pie refinados y detalles de navegación */
+.site-header { backdrop-filter: saturate(120%) blur(4px); }
+.main-nav a { position: relative; }
+.main-nav a.active::after { content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .35rem; height: 2px; background: var(--primary); border-radius: 2px; }
+.site-footer { background: #f7f9fc; }
+.footer-bottom { border-top: 1px solid #e3eaf1; padding-top: 1rem; padding-bottom: 1.25rem; }
+.badge { letter-spacing: .01em; }
+.nav-cta.btn-primary { box-shadow: none; }
+.nav-cta.btn-primary:hover { color: #fff; }
