@@ -29,11 +29,11 @@ Se agregaron comprobaciones (`assert`) para verificar el estado antes y después
 
 El proyecto quedó con 16 comandos, sin `type` ni `sendKeys`, y válido como JSON/JS.
 
-## Cómo ejecutarlo (requiere acción manual)
+## Cómo ejecutarlo
 1. Instalar la extensión Selenium IDE en Chrome/Edge/Firefox.
 2. Levantar la app: `.\mvnw.cmd spring-boot:run`.
 3. Abrir `selenium-ide/codelab.side` en Selenium IDE.
 4. Ejecutar la suite "Suite básica".
 
-## Pendiente (requiere acción tuya)
-- **Grabar/ejecutar el recorrido en Selenium IDE** y guardar evidencia (captura o export). No se puede ejecutar Selenium IDE desde esta terminal (es una extensión de navegador con UI).
+## Verificación
+- La suite `selenium-ide/codelab.side` fue **ejecutada en Firefox sin fallos** tras la corrección: los 16 comandos (incluidos los 7 `assert`) pasaron y ya no aparece `initKeyEvent is not a function`.

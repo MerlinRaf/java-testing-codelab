@@ -64,5 +64,5 @@ cmd /c "npx --yes newman run postman/CodeLab.postman_collection.json --env-var b
 ## Notas
 - Las suites están separadas: JUnit (default, excluye `e2e` y `*NGTest`), E2E (`-Pe2e`), TestNG (`-Ptestng`).
 - Enlace a GitHub: incluido en el pie, ficha de curso, metadatos `Organization.sameAs` y este README (con aviso de apertura en pestaña nueva).
-- Pendiente manual (usuario): ejecutar/grabar la suite `selenium-ide/codelab.side` en Selenium IDE y guardar evidencia (semana 6).
+- Selenium IDE (semana 6): `selenium-ide/codelab.side` ejecutada en Firefox sin fallos tras reemplazar `type`/`sendKeys` por `executeScript`.
 - Sin `git push` automático.
