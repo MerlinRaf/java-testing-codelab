@@ -216,6 +216,9 @@ body.menu-open { overflow: hidden; }
 .divider { border:0; border-top:1px solid #e5ebf2; margin:1rem 0; }
 .course-link { display:inline-block; margin-top:.75rem; font-weight:600; }
 .card-meta { margin-top:.5rem; color: var(--muted); font-size:.95rem; }
+/* defensa contra duplicados de la cabecera por cache antigua */
+.nav-list .nav-cta ~ .nav-cta { display: none !important; }
+.main-nav .btn-primary { color: #fff !important; }
 
 @media (max-width: 900px) {
   .course-detail-layout { grid-template-columns: 1fr; }

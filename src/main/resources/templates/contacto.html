@@ -6,7 +6,7 @@
         <div class="container">
             <p class="eyebrow">Contacto</p>
             <h1>Hablemos</h1>
-            <p class="lead">DÃ©janos un mensaje y te responderemos con la informaciÃ³n que necesitas.</p>
+            <p class="lead">Déjanos un mensaje y te responderemos con la información que necesitas.</p>
             <p class="form-note" id="contact-note">Tus datos se guardan de forma segura en nuestra base de datos.</p>
         </div>
     </section>
@@ -38,7 +38,7 @@
                         <label class="label" for="mensaje">Mensaje</label>
                         <span class="muted counter" id="mensaje-count" aria-live="polite">0 / 500</span>
                     </div>
-                    <textarea class="input input-area" id="mensaje" th:field="*{mensaje}" rows="5" maxlength="500" placeholder="CuÃ©ntanos quÃ© curso te interesa"
+                    <textarea class="input input-area" id="mensaje" th:field="*{mensaje}" rows="5" maxlength="500" placeholder="Cuéntanos qué curso te interesa"
                               th:attr="aria-invalid=${#fields.hasErrors('mensaje')} ? 'true' : 'false',aria-describedby=${#fields.hasErrors('mensaje')} ? 'mensaje-error mensaje-count' : 'mensaje-count'"></textarea>
                     <p class="field-error" id="mensaje-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
                 </div>
@@ -46,10 +46,10 @@
                 <button class="btn btn-primary" id="btn-enviar-contacto" type="submit">Enviar mensaje</button>
             </form>
 
-            <aside class="contact-aside" aria-label="InformaciÃ³n de contacto">
+            <aside class="contact-aside" aria-label="Información de contacto">
                 <div class="info-card">
-                    <h2>InformaciÃ³n</h2>
-                    <p class="muted">Proyecto formativo de academia de programaciÃ³n.</p>
+                    <h2>Información</h2>
+                    <p class="muted">Proyecto formativo de academia de programación.</p>
                     <ul class="info-list">
                         <li><strong>Correo:</strong> hola@codelab.edu</li>
                         <li><strong>Horario:</strong> Lun a Vie, 9:00 - 18:00</li>
@@ -59,7 +59,55 @@
             </aside>
         </div>
     </section>
+
+    <section class="section" id="faq" aria-labelledby="titulo-faq">
+        <div class="container">
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2 id="titulo-faq">Resolvemos tus dudas</h2>
+            <div class="syllabus-item faq-item">
+                <details>
+                    <summary>¿Los cursos son en vivo o a su ritmo?</summary>
+                    <p class="faq-answer muted">Puedes avanzar a tu ritmo y consultar las sesiones grabadas cuando lo necesites.</p>
+                </details>
+            </div>
+            <div class="syllabus-item faq-item">
+                <details>
+                    <summary>¿Necesito experiencia previa con Java?</summary>
+                    <p class="faq-answer muted">Para los cursos de nivel Inicial no se requiere experiencia; la ruta de aprendizaje ordena los temas paso a paso.</p>
+                </details>
+            </div>
+            <div class="syllabus-item faq-item">
+                <details>
+                    <summary>¿Cómo obtengo el certificado?</summary>
+                    <p class="faq-answer muted">Al completar las actividades de un curso recibes un certificado de participación emitido por CodeLab.</p>
+                </details>
+            </div>
+        </div>
+    </section>
 </section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Los cursos son en vivo o a su ritmo?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Puedes avanzar a tu ritmo y consultar las sesiones grabadas cuando lo necesites."}
+    },
+    {
+      "@type": "Question",
+      "name": "¿Necesito experiencia previa con Java?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Para los cursos de nivel Inicial no se requiere experiencia; la ruta de aprendizaje ordena los temas paso a paso."}
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo obtengo el certificado?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Al completar las actividades de un curso recibes un certificado de participación emitido por CodeLab."}
+    }
+  ]
+}
+</script>
 <script th:inline="javascript">
 (function(){
   var ld={"@context":"https://schema.org","@graph":[
@@ -73,4 +121,3 @@
 })();
 </script>
 </html>
-

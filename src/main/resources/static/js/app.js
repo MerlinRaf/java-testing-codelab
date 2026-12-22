@@ -17,7 +17,14 @@
       document.body.classList.add('menu-open');
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); }
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') { closeMenu(); toggle.focus(); return; }
+      if (e.key === 'Tab') {
+        const items = Array.prototype.slice.call(nav.querySelectorAll('a[href], button:not([disabled])')).concat([toggle]);
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
     document.addEventListener('click', function (e) {
       if (toggle.getAttribute('aria-expanded') !== 'true') return;

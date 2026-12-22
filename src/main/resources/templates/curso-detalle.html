@@ -4,13 +4,13 @@
 <section>
     <section class="page-hero">
         <div class="container">
-            <p class="eyebrow"><a class="link-arrow" th:href="@{/cursos}">ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Volver al catÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡logo</a></p>
+            <p class="eyebrow"><a class="link-arrow" th:href="@{/cursos}">← Volver al catálogo</a></p>
             <p class="badge" id="course-level" th:text="${course.nivel}">Nivel</p>
             <h1 id="course-title" th:text="${course.nombre}">Curso</h1>
-            <p class="lead" id="course-description" th:text="${course.descripcion}">DescripciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n</p>
+            <p class="lead" id="course-description" th:text="${course.descripcion}">Descripción</p>
             <div class="course-meta" aria-label="Datos del curso">
                 <span class="meta-item">Instructor: <strong id="course-instructor" th:text="${course.instructor}">Instructor</strong></span>
-                <span class="meta-item">DuraciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n: <strong id="course-duration" th:text="${course.duracion}">DuraciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n</strong></span>
+                <span class="meta-item">Duración: <strong id="course-duration" th:text="${course.duracion}">Duración</strong></span>
                 <span class="meta-item">Precio: <strong id="course-price" th:text="${course.precio}">Precio</strong></span>
             </div>
         </div>
@@ -23,17 +23,17 @@
                 <p class="muted">Contenido del curso (despliega para ver los temas).</p>
                 <div class="syllabus" id="course-syllabus">
                     <details class="syllabus-item" th:each="tema,iter : ${course.temario}" th:attr="open=${iter.index == 0} ? 'open' : null">
-                        <summary th:text="${'MÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³dulo ' + (iter.index + 1) + ': ' + tema}">MÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³dulo</summary>
-                        <p class="muted">PrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ctica guiada y ejercicios sobre <span th:text="${tema}">tema</span>.</p>
+                        <summary th:text="${'Módulo ' + (iter.index + 1) + ': ' + tema}">Módulo</summary>
+                        <p class="muted">Práctica guiada y ejercicios sobre <span th:text="${tema}">tema</span>.</p>
                     </details>
                 </div>
             </div>
 
             <aside class="course-aside" aria-labelledby="inscripcion-titulo">
                 <div class="info-card enroll-card">
-                    <p class="eyebrow">InscripciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n</p>
-                    <h2 id="inscripcion-titulo">InscrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â­bete en este curso</h2>
-                    <p class="muted">InscripciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n simulada (proyecto formativo).</p>
+                    <p class="eyebrow">Inscripción</p>
+                    <h2 id="inscripcion-titulo">Inscríbete en este curso</h2>
+                    <p class="muted">Inscripción simulada (proyecto formativo).</p>
                     <p class="price-tag" th:text="${course.precio}">S/ 0</p>
                     <form id="enroll-form" class="stack-form" novalidate>
                         <label class="label" for="enroll-name">Nombre</label>
@@ -47,7 +47,7 @@
                     <button id="btn-compartir" class="btn btn-secondary" type="button"
                             th:attr="data-title=${course.nombre},data-url=@{'/cursos/' + ${course.slug}}">Compartir curso</button>
                     <p id="share-result" class="form-hint" role="status" aria-live="polite"></p>
-                    <p class="form-note">El enlace a GitHub se agregarÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ cuando estÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â© disponible. <span class="muted">(Pendiente)</span></p>
+                    <p class="form-note">El enlace a GitHub se agregará cuando esté disponible. <span class="muted">(Pendiente)</span></p>
                 </div>
             </aside>
         </div>
@@ -56,27 +56,41 @@
 <script th:inline="javascript">
 (function(){
   var course = {
+    slug: /*[[${course.slug}]]*/ 'curso',
     name: /*[[${course.nombre}]]*/ 'Curso',
     description: /*[[${course.descripcion}]]*/ '',
     provider: 'CodeLab',
     instructor: /*[[${course.instructor}]]*/ '',
     price: /*[[${course.precio}]]*/ 'S/ 0'
   };
+  var origin = window.location.origin;
   var ld = {
     "@context": "https://schema.org",
-    "@type": "Course",
-    "name": course.name,
-    "description": course.description,
-    "provider": {"@type": "Organization", "name": course.provider, "sameAs": "https://codelab.local"},
-    "instructor": {"@type": "Person", "name": course.instructor},
-    "offers": {"@type": "Offer", "price": course.price.replace(/[^0-9.]/g,'') || "0", "priceCurrency": "PEN", "category": "EducaciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n"}
+    "@graph": [
+      {
+        "@type": "Course",
+        "name": course.name,
+        "description": course.description,
+        "provider": {"@type": "Organization", "name": course.provider, "sameAs": "https://codelab.local"},
+        "instructor": {"@type": "Person", "name": course.instructor},
+        "offers": {"@type": "Offer", "price": course.price.replace(/[^0-9.]/g,'') || "0", "priceCurrency": "PEN", "category": "Educación"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Inicio", "item": origin + "/"},
+          {"@type": "ListItem", "position": 2, "name": "Cursos", "item": origin + "/cursos"},
+          {"@type": "ListItem", "position": 3, "name": course.name, "item": origin + "/cursos/" + course.slug}
+        ]
+      }
+    ]
   };
   var s = document.createElement('script');
   s.type = 'application/ld+json';
   s.text = JSON.stringify(ld);
   document.head.appendChild(s);
 
-  // inscripciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n simulada
+  // inscripción simulada
   var form = document.getElementById('enroll-form');
   var res = document.getElementById('enroll-result');
   if(form){
@@ -85,11 +99,11 @@
       var nombre = document.getElementById('enroll-name').value.trim();
       var correo = document.getElementById('enroll-email').value.trim();
       if(!nombre || !correo || correo.indexOf('@') === -1){
-        res.hidden = false; res.className = 'alert alert-error'; res.textContent = 'Completa nombre y un correo vÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡lido.'; res.focus && res.focus();
+        res.hidden = false; res.className = 'alert alert-error'; res.textContent = 'Completa nombre y un correo válido.'; res.focus && res.focus();
         return;
       }
       res.hidden = false; res.className = 'alert alert-success';
-      res.textContent = 'ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡Listo, ' + nombre + '! InscripciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n simulada registrada para ' + course.name + '.';
+      res.textContent = '¡Listo, ' + nombre + '! Inscripción simulada registrada para ' + course.name + '.';
     });
   }
 
@@ -114,9 +128,3 @@
 })();
 </script>
 </html>
-
-
-
-
-
-
