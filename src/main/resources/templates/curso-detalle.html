@@ -47,7 +47,7 @@
                     <button id="btn-compartir" class="btn btn-secondary" type="button"
                             th:attr="data-title=${course.nombre},data-url=@{'/cursos/' + ${course.slug}}">Compartir curso</button>
                     <p id="share-result" class="form-hint" role="status" aria-live="polite"></p>
-                    <p class="form-note">El enlace a GitHub se agregará cuando esté disponible. <span class="muted">(Pendiente)</span></p>
+                    <p class="form-note">Código del proyecto en <a href="https://github.com/MerlinRaf/java-testing-codelab" target="_blank" rel="noopener noreferrer">GitHub <span class="muted">(se abre en una pestaña nueva)</span></a>.</p>
                 </div>
             </aside>
         </div>
@@ -71,7 +71,7 @@
         "@type": "Course",
         "name": course.name,
         "description": course.description,
-        "provider": {"@type": "Organization", "name": course.provider, "sameAs": "https://codelab.local"},
+        "provider": {"@type": "Organization", "name": course.provider, "sameAs": "https://github.com/MerlinRaf/java-testing-codelab"},
         "instructor": {"@type": "Person", "name": course.instructor},
         "offers": {"@type": "Offer", "price": course.price.replace(/[^0-9.]/g,'') || "0", "priceCurrency": "PEN", "category": "Educación"}
       },
