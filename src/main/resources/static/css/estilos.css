@@ -173,3 +173,12 @@ summary { padding: .25rem 0; }
 .course-card, .btn, .main-nav a, .input { transition: all .18s ease; }
 .course-card:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .course-card, .btn, .main-nav a, .input, .tip-box { transition: none; } .course-card:hover { transform:none; } }
+/* v12 - alertas, estados vacíos y diagnóstico visual */
+.alert { box-shadow: 0 4px 10px rgba(18,38,63,.04); }
+.alert-error { border-left: 6px solid #d92d20; }
+.alert-success { border-left: 6px solid #16a34a; }
+.empty-state { padding: 2rem; border: 1px dashed #cfd9e3; border-radius: var(--radius); background: #fbfdff; text-align: center; }
+.empty-state h2 { margin-bottom: .35rem; }
+#contact-error-summary:focus { outline: 3px solid rgba(185,28,28,.25); }
+.field-error { display:block; }
+.task-list-wrap:empty { min-height: 80px; }

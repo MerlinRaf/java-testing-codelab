@@ -2,6 +2,12 @@ package com.codelab.e2e;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.TestInfo;
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.api.extension.TestWatcher;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -15,7 +21,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public abstract class BaseE2ETest {
@@ -26,6 +38,21 @@ public abstract class BaseE2ETest {
     protected WebDriver driver;
     protected WebDriverWait wait;
     protected String baseUrl;
+
+    @RegisterExtension
+    TestWatcher watcher = new TestWatcher() {
+        @Override
+        public void testFailed(ExtensionContext context, Throwable cause) {
+            saveEvidence("FAIL-" + context.getDisplayName());
+        }
+        @Override
+        public void testSuccessful(ExtensionContext context) {
+            // evidencia opcional solo cuando se pida explícitamente
+            if (Boolean.getBoolean("evidence.always")) {
+                saveEvidence("OK-" + context.getDisplayName());
+            }
+        }
+    };
 
     @BeforeEach
     void setUpBase() {
@@ -68,6 +95,27 @@ public abstract class BaseE2ETest {
         }
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         baseUrl = "http://localhost:" + port;
+    }
+
+    protected Path saveEvidence(String name) {
+        if (driver == null) return null;
+        try {
+            Path dir = Path.of("target", "e2e-evidence");
+            Files.createDirectories(dir);
+            String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS"));
+            String safe = name.replaceAll("[^a-zA-Z0-9-_\\.]", "_");
+            if (safe.length() > 120) safe = safe.substring(0, 120);
+            Path screenshot = dir.resolve(safe + "-" + stamp + ".png");
+            File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+            Files.copy(src.toPath(), screenshot, StandardCopyOption.REPLACE_EXISTING);
+            Path html = dir.resolve(safe + "-" + stamp + ".html");
+            Files.writeString(html, driver.getPageSource());
+            System.out.println("[EVIDENCE] " + screenshot.toAbsolutePath());
+            return screenshot;
+        } catch (Exception e) {
+            System.out.println("[EVIDENCE] No se pudo guardar evidencia: " + e.getMessage());
+            return null;
+        }
     }
 
     @AfterEach
