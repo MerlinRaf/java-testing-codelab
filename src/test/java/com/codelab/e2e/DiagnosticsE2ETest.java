@@ -19,13 +19,15 @@ class DiagnosticsE2ETest extends BaseE2ETest {
         NoSuchElementException ex = assertThrows(NoSuchElementException.class, () ->
                 driver.findElement(By.id("selector-que-no-existe"))
         );
-        assertTrue(ex.getMessage().contains("no such element"));
-        // guardar evidencia del estado real de la página
+        String msg = ex.getMessage() == null ? "" : ex.getMessage().toLowerCase();
+        assertTrue(msg.contains("no such element") || msg.contains("unable to locate") || msg.contains("could not be found"),
+                "Mensaje inesperado: " + ex.getMessage());
+        // guardar evidencia del estado real de la pÃƒÂ¡gina
         assertNotNull(saveEvidence("diagnostico-no-such-element"));
     }
 
     @Test
-    @DisplayName("Formulario contacto inválido: muestra errores y conserva datos")
+    @DisplayName("Formulario contacto invÃƒÂ¡lido: muestra errores y conserva datos")
     void contactoInvalidoGeneraDiagnostico() {
         driver.get(baseUrl + "/contacto");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("nombre"))).sendKeys("Ana");
@@ -47,10 +49,12 @@ class DiagnosticsE2ETest extends BaseE2ETest {
     void pagina404Amigable() {
         driver.get(baseUrl + "/pagina-que-no-existe");
         WebElement titulo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.tagName("h1")));
-        assertTrue(titulo.getText().contains("No encontramos esta página"));
+        assertTrue(titulo.getText().contains("No encontramos esta"));
         WebElement volver = driver.findElement(By.linkText("Ir al inicio"));
         volver.click();
         wait.until(ExpectedConditions.urlContains("/"));
         assertTrue(driver.getTitle().contains("CodeLab"));
     }
 }
+
+

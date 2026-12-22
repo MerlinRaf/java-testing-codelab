@@ -46,7 +46,11 @@ public class HomePage extends BasePage {
         var title = visible(task);
         var item = title.findElement(By.xpath("./ancestor::li[contains(@class,'task-item')]"));
         jsClick(item.findElement(By.cssSelector("form.task-toggle-form button.task-toggle")));
-        wait.until(d -> d.findElement(task).getAttribute("class").contains("done"));
+        wait.until(d -> {
+            String cls = d.findElement(task).getDomAttribute("class");
+            if (cls == null) cls = d.findElement(task).getAttribute("class");
+            return cls != null && cls.contains("done");
+        });
         return this;
     }
 
@@ -63,3 +67,4 @@ public class HomePage extends BasePage {
         return !driver.findElements(By.xpath("//span[contains(@class,'task-title') and normalize-space()='" + titulo + "']")).isEmpty();
     }
 }
+
