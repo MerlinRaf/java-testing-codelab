@@ -10,6 +10,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -62,5 +63,25 @@ class PageControllerTest {
         mockMvc.perform(get("/acerca"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("acerca"));
+    }
+
+    @Test
+    @DisplayName("GET /cursos/{slug} existente muestra el detalle")
+    void cursoDetalle_ok() throws Exception {
+        when(courseService.findBySlug("java-desde-cero")).thenReturn(Optional.of(
+                new com.codelab.model.Course("java-desde-cero", "Java desde cero", "Inicial", "desc", "Ana", "6 semanas", "S/ 0", List.of("Tema 1"))
+        ));
+        mockMvc.perform(get("/cursos/java-desde-cero"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("curso-detalle"))
+                .andExpect(model().attributeExists("course"));
+    }
+
+    @Test
+    @DisplayName("GET /cursos/{slug} inexistente responde 404")
+    void cursoDetalle_noExiste_404() throws Exception {
+        when(courseService.findBySlug("nope")).thenReturn(Optional.empty());
+        mockMvc.perform(get("/cursos/nope"))
+                .andExpect(status().isNotFound());
     }
 }

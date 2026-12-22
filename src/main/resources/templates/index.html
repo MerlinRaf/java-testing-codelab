@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/layout :: layout('CodeLab | Aprende programación', ~{::section}, 'inicio')}">
+      th:replace="~{fragmentos/layout :: layout('CodeLab | Aprende programación', ~{::section}, 'inicio', ~{::script})}">
 <section>
     <section class="hero">
         <div class="container">
@@ -18,6 +18,21 @@
         </div>
     </section>
 
+    <section class="section quality-strip" aria-labelledby="titulo-calidad">
+        <div class="container">
+            <p class="eyebrow">Calidad visible</p>
+            <h2 id="titulo-calidad">Evolución de 16 semanas</h2>
+            <p class="muted">Cada versión suma una capa de valor: contenido, accesibilidad, pruebas y diseño.</p>
+            <ul class="quality-grid" id="quality-strip">
+                <li class="quality-item"><span class="quality-num">01-03</span><span>Base, JUnit y validación</span></li>
+                <li class="quality-item"><span class="quality-num">04-06</span><span>Integración, API y Selenium IDE</span></li>
+                <li class="quality-item"><span class="quality-num">07-10</span><span>E2E cross-browser y localizadores</span></li>
+                <li class="quality-item"><span class="quality-num">11-13</span><span>Esperas, diagnóstico y POM</span></li>
+                <li class="quality-item"><span class="quality-num">14-16</span><span>TestNG, H2/JDBC y cierre</span></li>
+            </ul>
+        </div>
+    </section>
+
     <section class="section">
         <div class="container">
             <div class="section-head">
@@ -32,6 +47,7 @@
                     <p class="badge" th:text="${course.nivel}">Nivel</p>
                     <h3 th:text="${course.nombre}">Curso</h3>
                     <p class="muted" th:text="${course.descripcion}">Descripción</p>
+                    <a class="link-arrow course-link" th:href="@{'/cursos/' + ${course.slug}}">Ver detalle</a>
                 </article>
             </div>
         </div>
@@ -80,4 +96,18 @@
         </div>
     </section>
 </section>
+<script th:inline="javascript">
+(function(){
+  var ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type":"Organization","name":"CodeLab","url":window.location.origin,"description":"Academia web de cursos de programación."},
+      {"@type":"WebSite","name":"CodeLab","url":window.location.origin,"inLanguage":"es",
+       "publisher":{"@type":"Organization","name":"CodeLab"}},
+      {"@type":"WebPage","name":"CodeLab | Aprende programación","url":window.location.origin + "/","inLanguage":"es"}
+    ]
+  };
+  var s=document.createElement('script'); s.type='application/ld+json'; s.text=JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
 </html>

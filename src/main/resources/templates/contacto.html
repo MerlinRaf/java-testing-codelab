@@ -1,78 +1,76 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/layout :: layout('Contacto | CodeLab', ~{::section}, 'contacto')}">
+      th:replace="~{fragmentos/layout :: layout('Contacto | CodeLab', ~{::section}, 'contacto', ~{::script})}">
 <section>
     <section class="page-hero">
         <div class="container">
             <p class="eyebrow">Contacto</p>
-            <h1>Hablemos de tu aprendizaje</h1>
-            <p class="lead">DÃ©janos un mensaje y te responderemos con la ruta recomendada.</p>
-                <p class="form-note" id="contact-note">Tus datos se guardan de forma segura en nuestra base de datos.</p>
+            <h1>Hablemos</h1>
+            <p class="lead">DÃ©janos un mensaje y te responderemos con la informaciÃ³n que necesitas.</p>
+            <p class="form-note" id="contact-note">Tus datos se guardan de forma segura en nuestra base de datos.</p>
         </div>
     </section>
 
     <section class="section">
         <div class="container contact-layout">
-            <div>
-                <form id="form-contacto" class="form-card" th:action="@{/contacto}" th:object="${contactForm}" method="post" novalidate aria-label="Formulario de contacto">
-                    <div class="field">
-                        <label class="label" for="nombre">Nombre</label>
-                        <input class="input" id="nombre" type="text" th:field="*{nombre}" required aria-describedby="nombre-help" autocomplete="name">
-                        <p id="nombre-help" class="form-hint">Tu nombre completo.</p>
-                        <p class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
-                    </div>
-                    <div class="field">
-                        <label class="label" for="correo">Correo</label>
-                        <input class="input" id="correo" type="email" th:field="*{correo}" required aria-describedby="correo-help" autocomplete="email" inputmode="email">
-                        <p id="correo-help" class="form-hint">Nunca compartiremos tu correo.</p>
-                        <p class="field-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
-                    </div>
-                    <div class="field">
-                        <label class="label" for="mensaje">Mensaje</label>
-                        <textarea class="input textarea" id="mensaje" th:field="*{mensaje}" rows="5" required aria-describedby="mensaje-help mensaje-count" minlength="10" maxlength="500"></textarea>
-                        <div class="field-meta">
-                            <p id="mensaje-help" class="form-hint">CuÃ©ntanos quÃ© quieres aprender (mÃ­nimo 10 caracteres).</p>
-                            <p id="mensaje-count" class="form-hint" aria-live="polite">0 / 500</p>
-                        </div>
-                        <p class="field-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
-                    </div>
-
-                    <div class="alert alert-error" th:if="${#fields.hasAnyErrors()}" tabindex="-1" id="contact-error-summary" role="alert">
-                        Revisa los campos marcados antes de enviar.
-                    </div>
-                    <div class="alert alert-success" th:if="${contactSuccess}" th:text="${contactSuccess}" tabindex="-1" id="contact-success" role="status"></div>
-
-                    <button class="btn btn-primary" id="btn-enviar-contacto" type="submit">Enviar mensaje</button>
-                </form>
-            </div>
-
-            <aside class="contact-aside" aria-labelledby="info-contacto-titulo">
-                <div class="info-card">
-                    <h2 id="info-contacto-titulo">InformaciÃ³n</h2>
-                    <ul class="info-list">
-                        <li><strong>Correo:</strong> hola@codelab.dev</li>
-                        <li><strong>Horario:</strong> Lun a Vie, 9:00 - 18:00</li>
-                        <li><strong>Modalidad:</strong> Online, prÃ¡ctica guiada</li>
-                    </ul>
+            <form id="form-contacto" class="form-card" th:action="@{/contacto}" th:object="${contactForm}" method="post" novalidate>
+                <div id="contact-error-summary" class="alert alert-error" th:if="${#fields.hasErrors('*')}" tabindex="-1" role="alert" aria-live="assertive">
+                    <strong>Revisa el formulario:</strong> hay campos con errores.
                 </div>
-                <div class="info-card" aria-labelledby="faq-titulo">
-                    <h2 id="faq-titulo">Preguntas frecuentes</h2>
-                    <details>
-                        <summary>Â¿Necesito experiencia previa?</summary>
-                        <p class="muted">No. La ruta inicial empieza desde cero.</p>
-                    </details>
-                    <details>
-                        <summary>Â¿Los cursos incluyen pruebas?</summary>
-                        <p class="muted">SÃ­, el enfoque del proyecto es aprender construyendo y probando.</p>
-                    </details>
-                    <details>
-                        <summary>Â¿Puedo practicar con el cÃ³digo?</summary>
-                        <p class="muted">SÃ­. El proyecto estÃ¡ pensado para evolucionar por versiones.</p>
-                    </details>
+                <p id="contact-success" class="alert alert-success" th:if="${contactSuccess}" th:text="${contactSuccess}" tabindex="-1" role="status" aria-live="polite"></p>
+
+                <div class="field">
+                    <label class="label" for="nombre">Nombre</label>
+                    <input class="input" id="nombre" type="text" th:field="*{nombre}" placeholder="Tu nombre" autocomplete="name"
+                           th:attr="aria-invalid=${#fields.hasErrors('nombre')} ? 'true' : 'false',aria-describedby=${#fields.hasErrors('nombre')} ? 'nombre-error' : null">
+                    <p class="field-error" id="nombre-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="correo">Correo</label>
+                    <input class="input" id="correo" type="email" th:field="*{correo}" placeholder="tu@correo.com" autocomplete="email"
+                           th:attr="aria-invalid=${#fields.hasErrors('correo')} ? 'true' : 'false',aria-describedby=${#fields.hasErrors('correo')} ? 'correo-error' : null">
+                    <p class="field-error" id="correo-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+                </div>
+
+                <div class="field">
+                    <div class="field-meta">
+                        <label class="label" for="mensaje">Mensaje</label>
+                        <span class="muted counter" id="mensaje-count" aria-live="polite">0 / 500</span>
+                    </div>
+                    <textarea class="input input-area" id="mensaje" th:field="*{mensaje}" rows="5" maxlength="500" placeholder="CuÃ©ntanos quÃ© curso te interesa"
+                              th:attr="aria-invalid=${#fields.hasErrors('mensaje')} ? 'true' : 'false',aria-describedby=${#fields.hasErrors('mensaje')} ? 'mensaje-error mensaje-count' : 'mensaje-count'"></textarea>
+                    <p class="field-error" id="mensaje-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
+                </div>
+
+                <button class="btn btn-primary" id="btn-enviar-contacto" type="submit">Enviar mensaje</button>
+            </form>
+
+            <aside class="contact-aside" aria-label="InformaciÃ³n de contacto">
+                <div class="info-card">
+                    <h2>InformaciÃ³n</h2>
+                    <p class="muted">Proyecto formativo de academia de programaciÃ³n.</p>
+                    <ul class="info-list">
+                        <li><strong>Correo:</strong> hola@codelab.edu</li>
+                        <li><strong>Horario:</strong> Lun a Vie, 9:00 - 18:00</li>
+                        <li><strong>Modalidad:</strong> Online</li>
+                    </ul>
                 </div>
             </aside>
         </div>
     </section>
 </section>
+<script th:inline="javascript">
+(function(){
+  var ld={"@context":"https://schema.org","@graph":[
+    {"@type":"ContactPage","name":"Contacto | CodeLab","url":window.location.origin+"/contacto","inLanguage":"es"},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Inicio","item":window.location.origin+"/"},
+      {"@type":"ListItem","position":2,"name":"Contacto","item":window.location.origin+"/contacto"}
+    ]}
+  ]};
+  var s=document.createElement('script'); s.type='application/ld+json'; s.text=JSON.stringify(ld); document.head.appendChild(s);
+})();
+</script>
 </html>
 

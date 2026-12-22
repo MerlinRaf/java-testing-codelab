@@ -199,3 +199,33 @@ summary { padding: .25rem 0; }
 .footer-brand { font-weight: 700; display:flex; gap:.5rem; align-items:center; }
 #version-label { font-size: .9rem; opacity: .95; }
 .form-note { background:#f6fbff; border:1px solid #e3eef9; padding:.6rem .75rem; border-radius:8px; }
+/* v16 extra - tira de calidad, detalle curso, compartir, impresión, scroll lock */
+body.menu-open { overflow: hidden; }
+.quality-strip { background: #f7fbff; }
+.quality-grid { list-style:none; padding:0; margin:1rem 0 0; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: .9rem; }
+.quality-item { background:#fff; border:1px solid #dbe7f3; border-radius: 12px; padding: .9rem 1rem; display:flex; flex-direction:column; gap:.35rem; box-shadow: var(--shadow-sm); }
+.quality-num { font-weight:800; color: var(--primary); font-size: .95rem; }
+.course-meta { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; margin-top:1rem; }
+.meta-item { color: var(--muted); }
+.course-detail-layout { display:grid; grid-template-columns: minmax(0,2fr) minmax(280px,1fr); gap:1.5rem; align-items:start; }
+.course-main, .enroll-card { background:#fff; }
+.syllabus-item { border:1px solid #e3eaf1; border-radius:10px; padding:.75rem 1rem; margin-bottom:.75rem; background:#fff; }
+.syllabus-item summary { font-weight:600; cursor:pointer; }
+.price-tag { font-size:1.5rem; font-weight:800; color:#123b5c; margin:.25rem 0 1rem; }
+.stack-form { display:flex; flex-direction:column; gap:.5rem; }
+.divider { border:0; border-top:1px solid #e5ebf2; margin:1rem 0; }
+.course-link { display:inline-block; margin-top:.75rem; font-weight:600; }
+.card-meta { margin-top:.5rem; color: var(--muted); font-size:.95rem; }
+
+@media (max-width: 900px) {
+  .course-detail-layout { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .site-header, .menu-toggle, .hero-actions, .hero-tip, #btn-compartir, #btn-inscribirme, .task-form .btn, .task-toggle, .btn-icon, .nav-cta, .skip-link { display: none !important; }
+  body { background: #fff; color: #000; }
+  a { color: #000; text-decoration: underline; }
+  .course-card, .info-card, .form-card, .task-list-wrap, .quality-item, .syllabus-item { box-shadow: none !important; }
+  .hero, .page-hero, .section { padding: 1rem 0; }
+  .container { max-width: 100%; }
+}
