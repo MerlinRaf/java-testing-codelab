@@ -192,3 +192,6 @@ summary { padding: .25rem 0; }
 .badge { background: #e8f2ff; color: #184e87; border: 1px solid #cfe0f5; }
 .version-badge { background:#eaf7f1; color:#166a5a; border:1px solid #cde8dd; }
 .hero .eyebrow { display:inline-block; padding:.25rem .6rem; background:#eef6ff; border-radius:999px; }
+/* v15 - detalle visual formulario */
+.form-note { margin-top: .25rem; font-size: .9rem; color: var(--muted); }
+.contact-meta { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.35rem; }

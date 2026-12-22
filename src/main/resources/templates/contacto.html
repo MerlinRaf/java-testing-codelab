@@ -6,7 +6,8 @@
         <div class="container">
             <p class="eyebrow">Contacto</p>
             <h1>Hablemos de tu aprendizaje</h1>
-            <p class="lead">Déjanos un mensaje y te responderemos con la ruta recomendada.</p>
+            <p class="lead">DÃ©janos un mensaje y te responderemos con la ruta recomendada.</p>
+                <p class="form-note" id="contact-note">Tus datos se guardan de forma segura en nuestra base de datos.</p>
         </div>
     </section>
 
@@ -30,7 +31,7 @@
                         <label class="label" for="mensaje">Mensaje</label>
                         <textarea class="input textarea" id="mensaje" th:field="*{mensaje}" rows="5" required aria-describedby="mensaje-help mensaje-count" minlength="10" maxlength="500"></textarea>
                         <div class="field-meta">
-                            <p id="mensaje-help" class="form-hint">Cuéntanos qué quieres aprender (mínimo 10 caracteres).</p>
+                            <p id="mensaje-help" class="form-hint">CuÃ©ntanos quÃ© quieres aprender (mÃ­nimo 10 caracteres).</p>
                             <p id="mensaje-count" class="form-hint" aria-live="polite">0 / 500</p>
                         </div>
                         <p class="field-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
@@ -47,26 +48,26 @@
 
             <aside class="contact-aside" aria-labelledby="info-contacto-titulo">
                 <div class="info-card">
-                    <h2 id="info-contacto-titulo">Información</h2>
+                    <h2 id="info-contacto-titulo">InformaciÃ³n</h2>
                     <ul class="info-list">
                         <li><strong>Correo:</strong> hola@codelab.dev</li>
                         <li><strong>Horario:</strong> Lun a Vie, 9:00 - 18:00</li>
-                        <li><strong>Modalidad:</strong> Online, práctica guiada</li>
+                        <li><strong>Modalidad:</strong> Online, prÃ¡ctica guiada</li>
                     </ul>
                 </div>
                 <div class="info-card" aria-labelledby="faq-titulo">
                     <h2 id="faq-titulo">Preguntas frecuentes</h2>
                     <details>
-                        <summary>¿Necesito experiencia previa?</summary>
+                        <summary>Â¿Necesito experiencia previa?</summary>
                         <p class="muted">No. La ruta inicial empieza desde cero.</p>
                     </details>
                     <details>
-                        <summary>¿Los cursos incluyen pruebas?</summary>
-                        <p class="muted">Sí, el enfoque del proyecto es aprender construyendo y probando.</p>
+                        <summary>Â¿Los cursos incluyen pruebas?</summary>
+                        <p class="muted">SÃ­, el enfoque del proyecto es aprender construyendo y probando.</p>
                     </details>
                     <details>
-                        <summary>¿Puedo practicar con el código?</summary>
-                        <p class="muted">Sí. El proyecto está pensado para evolucionar por versiones.</p>
+                        <summary>Â¿Puedo practicar con el cÃ³digo?</summary>
+                        <p class="muted">SÃ­. El proyecto estÃ¡ pensado para evolucionar por versiones.</p>
                     </details>
                 </div>
             </aside>
@@ -74,3 +75,4 @@
     </section>
 </section>
 </html>
+
