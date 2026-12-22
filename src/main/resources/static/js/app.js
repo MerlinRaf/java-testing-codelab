@@ -36,4 +36,19 @@
   // Enfocar alertas visibles (éxito/error) para accesibilidad
   const alert = document.querySelector('.alert[tabindex="-1"]');
   if (alert) { alert.focus({ preventScroll: false }); }
+
+  // Recomendación diferida (para practicar esperas explícitas)
+  const recBtn = document.getElementById('btn-recomendacion');
+  const rec = document.getElementById('recomendacion');
+  if (recBtn && rec) {
+    recBtn.addEventListener('click', function () {
+      recBtn.disabled = true;
+      recBtn.textContent = 'Cargando recomendación...';
+      setTimeout(function () {
+        rec.hidden = false;
+        recBtn.textContent = 'Recomendación lista';
+        recBtn.setAttribute('aria-expanded', 'true');
+      }, 1200);
+    });
+  }
 })();
