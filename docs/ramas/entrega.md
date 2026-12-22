@@ -5,7 +5,7 @@ Esta rama reúne el material listo para presentar.
 ## Checklist de entrega
 - Código en `main` / `version/16` con las 16 versiones documentadas en `docs/versions/`.
 - README con pasos de ejecución y cifras reales de pruebas.
-- Evidencia manual pendiente (solo usuario): ejecutar/grabar la suite `selenium-ide/codelab.side` en Selenium IDE y guardar evidencia.
+- Selenium IDE: `selenium-ide/codelab.side` ejecutada en Firefox sin fallos tras la corrección con `executeScript`.
 
 ## Cómo verificar rápido
 - `./mvnw.cmd test`
