@@ -22,5 +22,5 @@ Resumen breve de lo trabajado en cada versión (una rama por semana).
 | 16 | v16 | Cierre y aceptación | Detalle de curso (slug, temario, inscripción simulada, compartir), 500 amigable, JSON-LD/metadatos, tira de calidad, scroll-lock menú y estilos de impresión; prueba de aceptación E2E. |
 
 **Notas**
-- Enlace a GitHub: pendiente (se agregará cuando el usuario lo indique).
+- Repositorio en GitHub: https://github.com/MerlinRaf/java-testing-codelab (enlace en pie y README, con aviso de pestaña nueva).
 - Evidencia Selenium IDE (v06): ejecución/guardado manual pendiente.

@@ -120,6 +120,19 @@ class PageControllerTest {
     }
 
     @Test
+    @DisplayName("Pie incluye enlace a GitHub con aviso de pestaña nueva")
+    void home_enlaceGithubPestanaNueva() throws Exception {
+        when(courseService.findAll()).thenReturn(List.of());
+        when(taskService.findAll()).thenReturn(List.of());
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("https://github.com/MerlinRaf/java-testing-codelab")))
+                .andExpect(content().string(containsString("target=\"_blank\"")))
+                .andExpect(content().string(containsString("rel=\"noopener noreferrer\"")))
+                .andExpect(content().string(containsString("se abre en una pestaña nueva")));
+    }
+
+    @Test
     @DisplayName("Error 500 muestra página amigable con noindex")
     void error500_paginaAmigable() throws Exception {
         mockMvc.perform(get("/error").requestAttr(RequestDispatcher.ERROR_STATUS_CODE, 500))

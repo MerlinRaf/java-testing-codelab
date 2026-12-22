@@ -2,6 +2,8 @@
 
 Proyecto de academia web (Spring Boot + Thymeleaf) desarrollado semana a semana (v01-v16) para practicar pruebas.
 
+**Repositorio:** [https://github.com/MerlinRaf/java-testing-codelab](https://github.com/MerlinRaf/java-testing-codelab) *(se abre en una pestaña nueva)*.
+
 ## Requisitos
 - Java 21 (probado con Eclipse Adoptium JDK 21)
 - Maven Wrapper incluido (`mvnw.cmd` en Windows)
@@ -29,7 +31,7 @@ Páginas: `/` `/cursos` `/cursos/{slug}` `/ruta` `/acerca` `/contacto` (con preg
 ```powershell
 .\mvnw.cmd test
 ```
-- Resultado real: **BUILD SUCCESS** — Tests run: **46**, Failures: 0, Errors: 0, Skipped: 0.
+- Resultado real: **BUILD SUCCESS** — Tests run: **47**, Failures: 0, Errors: 0, Skipped: 0.
 
 ### 2) TestNG + DataProvider (suite separada)
 ```powershell
@@ -61,6 +63,6 @@ cmd /c "npx --yes newman run postman/CodeLab.postman_collection.json --env-var b
 
 ## Notas
 - Las suites están separadas: JUnit (default, excluye `e2e` y `*NGTest`), E2E (`-Pe2e`), TestNG (`-Ptestng`).
-- Enlace a GitHub: **pendiente** (se agregará cuando se proporcione la dirección del repositorio).
+- Enlace a GitHub: incluido en el pie, ficha de curso, metadatos `Organization.sameAs` y este README (con aviso de apertura en pestaña nueva).
 - Pendiente manual (usuario): ejecutar/grabar la suite `selenium-ide/codelab.side` en Selenium IDE y guardar evidencia (semana 6).
 - Sin `git push` automático.
