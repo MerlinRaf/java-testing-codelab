@@ -1,0 +1,60 @@
+# CodeLab — Java Testing
+
+Proyecto de academia web (Spring Boot + Thymeleaf) desarrollado semana a semana (v01-v16) para practicar pruebas.
+
+## Requisitos
+- Java 21 (probado con Eclipse Adoptium JDK 21)
+- Maven Wrapper incluido (`mvnw.cmd` en Windows)
+- Navegadores para E2E (opcional): Chrome / Edge / Firefox
+- Edge WebDriver (si se usa Edge): `C:\drivers\msedgedriver.exe`
+
+## Ejecutar la web
+En Windows (PowerShell), desde la raíz del proyecto:
+
+```powershell
+$env:JAVA_HOME="C:\Users\ASUS\AppData\Local\Programs\Eclipse Adoptium\jdk-21.0.9.10-hotspot"
+$env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+.\mvnw.cmd spring-boot:run
+```
+
+Luego abrir: http://localhost:8080
+
+Páginas: `/` `/cursos` `/ruta` `/acerca` `/contacto` (y 404 amigable en rutas inexistentes).
+
+## Ejecutar pruebas (cifras reales, verificadas en `main`)
+
+> Cifras reales obtenidas en este repo (Windows, JDK 21, Spring Boot 4.2.0).
+
+### 1) JUnit (suite por defecto)
+```powershell
+.\mvnw.cmd test
+```
+- Resultado real: **BUILD SUCCESS** — Tests run: **41**, Failures: 0, Errors: 0, Skipped: 0.
+
+### 2) TestNG + DataProvider (suite separada)
+```powershell
+.\mvnw.cmd test -Ptestng
+```
+- Resultado real: **BUILD SUCCESS** — Tests run: **13**, Failures: 0, Errors: 0, Skipped: 0 (`CourseServiceNGTest`).
+
+### 3) E2E Selenium (WebDriver, suite separada)
+```powershell
+.\mvnw.cmd test -Pe2e -Dheadless=true -Dbrowser=chrome
+.\mvnw.cmd test -Pe2e -Dheadless=true -Dbrowser=edge "-DedgeDriverPath=C:\drivers\msedgedriver.exe"
+.\mvnw.cmd test -Pe2e -Dheadless=true -Dbrowser=firefox
+```
+- Resultado real (Chrome headless): **BUILD SUCCESS** — Tests run: **23**, Failures: 0, Errors: 0, Skipped: 0.
+- Resultado real (Edge headless, driver `C:\drivers\msedgedriver.exe`): **BUILD SUCCESS** — Tests run: **23**, Failures: 0, Errors: 0, Skipped: 0.
+- Resultado real (Firefox headless): **BUILD SUCCESS** — Tests run: **23**, Failures: 0, Errors: 0, Skipped: 0.
+
+### 4) API (Newman / Postman)
+Colección: `postman/CodeLab.postman_collection.json` (8 requests, 16 assertions).
+```powershell
+cmd /c "npx --yes newman run postman/CodeLab.postman_collection.json --env-var baseUrl=http://localhost:8080"
+```
+- Resultado real (v05): 8 requests, **16 assertions, 0 failures**.
+
+## Notas
+- Las suites están separadas: JUnit (default, excluye `e2e` y `*NGTest`), E2E (`-Pe2e`), TestNG (`-Ptestng`).
+- Pendiente manual (usuario): ejecutar/grabar la suite `selenium-ide/codelab.side` en Selenium IDE y guardar evidencia (semana 6).
+- Sin `git push` automático.
