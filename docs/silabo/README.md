@@ -9,7 +9,7 @@ Resumen breve de lo trabajado en cada versión (una rama por semana).
 | 3 | v03 | JUnit + Mockito | Gestor de tareas y formulario de contacto con validación; pruebas JUnit/Mockito. |
 | 4 | v04 | Integración + Postman | Páginas ruta/acerca/404, pruebas MockMvc y colección Postman. |
 | 5 | v05 | Newman | Automatización de la colección Postman con Newman (script npm). |
-| 6 | v06 | Selenium IDE | Proyecto `.side` con recorrido grabado base (ejecución manual pendiente). |
+| 6 | v06 | Selenium IDE | Proyecto `.side` con recorrido base, corregido para Firefox y ejecutado sin fallos. |
 | 7 | v07 | WebDriver cross-browser | E2E con Selenium WebDriver (Chrome/Edge/Firefox) y perfil Maven `e2e`. |
 | 8 | v08 | Localizadores | Localizadores estables (id/name/css/xpath) y pruebas E2E de catálogo. |
 | 9 | v09 | Interacciones | Contador de mensaje, validaciones visibles, flujo de tareas y mejoras de accesibilidad. |
@@ -23,4 +23,4 @@ Resumen breve de lo trabajado en cada versión (una rama por semana).
 
 **Notas**
 - Repositorio en GitHub: https://github.com/MerlinRaf/java-testing-codelab (enlace en pie y README, con aviso de pestaña nueva).
-- Evidencia Selenium IDE (v06): ejecución/guardado manual pendiente.
+- Selenium IDE (v06): suite ejecutada en Firefox sin fallos tras la corrección con `executeScript`.
