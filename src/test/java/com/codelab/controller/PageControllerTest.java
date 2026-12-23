@@ -107,7 +107,7 @@ class PageControllerTest {
                 .andExpect(content().string(containsString("id=\"quality-strip\"")))
                 .andExpect(content().string(containsString("property=\"og:title\"")))
                 .andExpect(content().string(containsString("name=\"twitter:card\"")))
-                .andExpect(content().string(containsString("estilos.css?v=16")));
+                .andExpect(content().string(containsString("estilos.css?v=17")));
     }
 
     @Test
