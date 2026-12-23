@@ -1,4 +1,4 @@
-# CodeLab — Java Testing
+﻿# CodeLab — Java Testing
 
 Proyecto de academia web (Spring Boot + Thymeleaf) desarrollado semana a semana (v01-v16) para practicar pruebas.
 
@@ -21,7 +21,7 @@ $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
 
 Luego abrir: http://localhost:8080
 
-Páginas: `/` `/cursos` `/cursos/{slug}` `/ruta` `/acerca` `/contacto` (con preguntas frecuentes y JSON-LD `FAQPage`), además de 404 y 500 amigables en errores. La portada incluye la tira de calidad, y las páginas publican metadatos sociales (Open Graph / Twitter) y JSON-LD (`Organization`, `WebSite`, `WebPage`, `CollectionPage`, `Course`, `BreadcrumbList`, `ItemList`, `AboutPage`, `ContactPage`, `FAQPage`). CSS versionado (`estilos.css?v=16`) con `Cache-Control: no-cache`, menú móvil con bloqueo de scroll y estilos de impresión.
+Páginas: `/` `/cursos` `/cursos/{slug}` `/ruta` `/acerca` `/contacto` (con preguntas frecuentes y JSON-LD `FAQPage`), además de 404 y 500 amigables en errores. La portada incluye la tira de calidad, y las páginas publican metadatos sociales (Open Graph / Twitter) y JSON-LD (`Organization`, `WebSite`, `WebPage`, `CollectionPage`, `Course`, `BreadcrumbList`, `ItemList`, `AboutPage`, `ContactPage`, `FAQPage`). CSS versionado (`estilos.css?v=17`) con `Cache-Control: no-cache`, menú móvil con bloqueo de scroll y estilos de impresión.
 
 ## Ejecutar pruebas (cifras reales, verificadas en `version/16` / `main`)
 
