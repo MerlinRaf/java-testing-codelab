@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/layout :: layout('Cursos | CodeLab', ~{::section}, 'cursos', ~{::script})}">
 <section>
@@ -46,6 +46,7 @@
 
             <div class="cards-grid" th:if="${!#lists.isEmpty(courses)}">
                 <article class="course-card" th:each="course : ${courses}">
+                    <div class="card-icon" aria-hidden="true" th:text="${#strings.containsIgnoreCase(course.nombre,'test') ? '🧪' : (#strings.containsIgnoreCase(course.nombre,'spring') ? '🌱' : '☕')}">☕</div>
                     <div class="card-top">
                         <p class="badge" th:text="${course.nivel}">Nivel</p>
                         <p class="muted instructor" th:text="${course.instructor}">Instructor</p>
